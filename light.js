@@ -15,7 +15,7 @@ function scene(canvas,fs,srcs,alpha=false){
   .then(()=>({gl,U,size,draw(){gl.drawArrays(gl.TRIANGLES,0,3)}}));
 }
 /* Run step(dt) each frame while it returns true and the canvas is on screen. */
-function loop(canvas,step){let on=false,run=false,last=0;const f=t=>{const dt=Math.min(50,t-last);last=t;if(on&&step(dt))requestAnimationFrame(f);else run=false};
+function loop(canvas,step){let on=false,run=false,last=0;const f=t=>{const dt=Math.min(400,Math.max(0,t-last));last=t;if(on&&step(dt))requestAnimationFrame(f);else run=false};
   const wake=()=>{if(on&&!run){run=true;last=performance.now();requestAnimationFrame(f)}};
   new IntersectionObserver(e=>{on=e[0].isIntersecting;wake()}).observe(canvas);return wake}
 
@@ -41,7 +41,7 @@ const hero=document.getElementById('hero'),cv=document.getElementById('sign');
 /* Each tube catches, dips once, then holds: four gentle dips, never more than two in any second (the safety limit is three). */
 const strike=t=>t<0?0:t<110?.75*t/110:t<230?.75-.45*(t-110)/120:t<420?.3+.7*(t-230)/190:1;
 if(cv)scene(cv,SIGN,['sign-tubes.avif','sign-spill.avif']).then(({gl,U,size,draw})=>{
-  let T=still.matches?9e3:-250,fx=500,fy=400,gx=500,gy=400,fi=0,gi=0,shut=1,ox=0,oy=0,sc=1,quiet=0;
+  let T=still.matches||hero.classList.contains('flat')?9e3:-250,fx=500,fy=400,gx=500,gy=400,fi=0,gi=0,shut=1,ox=0,oy=0,sc=1,quiet=0;
   const place=()=>{size();const W=cv.clientWidth,d=cv.width/W;if(W>=760){const w=Math.min(620,W*.58);sc=w/1000*d;ox=(W-w-6)*d;oy=6*d}else{const w=Math.min(W,560);sc=w/1000*d;ox=(W-w)/2*d;oy=Math.max(4,(cv.clientHeight-W*1.68)*.22)*d}gl.uniform2f(U('res'),cv.width,cv.height);gl.uniform2f(U('org'),ox,oy);gl.uniform1f(U('sc'),sc)};
   let slow=0;const step=dt=>{if(dt>30&&cap>1&&++slow>10){slow=0;cap=Math.max(1,cap-.5);place()}if(T<3e3)T+=dt;fx+=(gx-fx)*.18;fy+=(gy-fy)*.18;fi+=(gi-fi)*.08;
     const y=Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/(hero.offsetHeight*.85))),s=still.matches?1:1-y*.8;const mv=Math.abs(s-shut);shut+=(s-shut)*.25;
@@ -53,6 +53,8 @@ if(cv)scene(cv,SIGN,['sign-tubes.avif','sign-spill.avif']).then(({gl,U,size,draw
   if(!still.matches){hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')at(e.clientX,e.clientY)});hero.addEventListener('pointerleave',off);
     hero.addEventListener('touchstart',e=>at(e.touches[0].clientX,e.touches[0].clientY),{passive:true});hero.addEventListener('touchmove',e=>at(e.touches[0].clientX,e.touches[0].clientY),{passive:true});hero.addEventListener('touchend',off,{passive:true});hero.addEventListener('touchcancel',off,{passive:true})}
 }).catch(()=>hero.classList.add('flat'));
+/* Slow connection: show the lit still picture until the live sign is ready. */
+setTimeout(()=>{if(!hero.classList.contains('live'))hero.classList.add('flat')},2500);
 
 /* ---- light across the lips: the gloss follows a finger, or the scroll when no one is touching ---- */
 const GLOSS=`uniform sampler2D t0;uniform vec2 res,tex,lp;uniform float k;
