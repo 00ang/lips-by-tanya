@@ -53,7 +53,7 @@ blockquote{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.02em
 ol{list-style:none;padding:0;margin-top:28px}ol li{padding:18px 0;border-top:1.5px solid #7D5E54}ol p,dd{color:var(--text2);margin-top:4px}
 #where .ph img{aspect-ratio:718/804;object-fit:cover;object-position:0 100%}#where{background:var(--wall2)}#where p{color:var(--text2);margin:12px 0 20px}#where .btn{--c:var(--sky);--h:var(--mint)}
 dl{margin-top:28px}dl div{padding:18px 0;border-top:1.5px solid #7D5E54}dt{font-weight:800}dd{margin-left:0}
-#faq .ph{display:none}
+#faq{display:flex;flex-direction:column-reverse}#faq .ph{position:relative}#faq .ph img{aspect-ratio:743/571;object-fit:cover}figcaption{position:absolute;left:0;bottom:0;padding:8px 12px;background:var(--wall);color:var(--text)}
 footer{padding:40px 20px 48px;background:#1B0E0B;display:grid;gap:20px;justify-items:start}footer svg{width:72px}footer .btn{--c:var(--lilac);--h:var(--sky)}footer p{color:var(--text2);font-size:15px}
 /* phones */
 #dock{display:none;position:fixed;inset:0 0 calc(64px + env(safe-area-inset-bottom)) 0;background:#160B09;z-index:5;flex-direction:column}
@@ -74,8 +74,8 @@ body[data-v=owner] #dock,body[data-v=client] #dock{display:flex}
 @media(min-width:520px) and (max-width:759px){#hero picture img{height:max(760px,118vw)}}
 @media(min-width:760px){#how{display:grid!important}.pad{padding:88px 48px}h1{font-size:64px}h2{font-size:44px}
 #hero picture img{height:640px;object-position:100% 0}#hero .copy{padding:0 48px 56px;right:50%}#hero .btn{width:auto}
-.split{display:grid;grid-template-columns:1fr 1fr}.split>.pad{align-self:center}.split .ph{position:relative;min-height:620px}.split .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto!important;object-fit:cover}#faq .ph img{object-position:50% 90%}footer{padding:48px}
-#book .in{max-width:560px}#faq .ph{display:block}}
+.split{display:grid;grid-template-columns:1fr 1fr}.split>.pad{align-self:center}.split .ph{position:relative;min-height:620px}.split .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto!important;object-fit:cover}footer{padding:48px}
+#book .in{max-width:560px}#faq{display:grid}}
 @media(min-width:1080px){#shell{margin-right:400px;padding-bottom:0}#dock{display:flex!important;left:auto;width:400px;bottom:64px}#bar{left:auto;width:400px;grid-template-columns:auto 1fr 1fr}#bar [data-v=site]{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body data-v="site">
@@ -114,7 +114,7 @@ body[data-v=owner] #dock,body[data-v=client] #dock{display:flex}
 <div><dt>Is my time confirmed right away?</dt><dd>No. It is held for you, and it is confirmed when Tanya says yes. If she doesn’t answer within a day, the hold ends and we text you.</dd></div>
 <div><dt>What happens at the consultation?</dt><dd>You talk with Tanya about what you want and ask her anything. Nothing is done to your lips that day.</dd></div>
 <div><dt>What if I need to cancel?</dt><dd>Reply CANCEL to any text about your appointment.</dd></div></dl></div>
-<div class="ph"><img src="pampas.avif" alt="" loading="lazy"></div></section></main>
+<figure class="ph"><img src="lips-art.avif" alt="Illustration of glossy rose-colored lips, close up" loading="lazy"><figcaption class="mono">Illustration, not a client</figcaption></figure></section></main>
 <footer><svg viewBox="0 0 200 110" fill="none" stroke="#FF9C82" stroke-width="7" stroke-linejoin="round" aria-hidden="true"><path d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/></svg>
 <a class="btn" href="https://www.instagram.com/lipsbytanya" target="_blank" rel="noopener">@lipsbytanya on Instagram</a><p>Lips by Tanya. Gurnee and Waukegan, Illinois.<br>Jesus is King.</p></footer></div>
 
