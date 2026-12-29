@@ -10,13 +10,13 @@ const fmtD=n=>{const p=parts(n);return DN[p.w]+' '+MN[p.m]+' '+p.d};
 const fmt=t=>fmtD(dayOf(t))+', '+fmtT(t);
 const ACTIVE=['pending','confirmed','offered'];
 
-function create(cfg){
-  const S={appts:[],blocks:[],hours:{},next:21,out:[]};
+function create(cfg,saved){
+  const S=Object.assign({appts:[],blocks:[],hours:{},week:{},next:21,out:[]},saved||{});
   const send=(to,body,id)=>{const a=S.appts.find(x=>x.id===id);if(to==='client'&&a&&a.stop===2)return;S.out.push({to,body,id});if(to==='client'&&a&&a.stop===1)a.stop=2};
   const by=id=>S.appts.find(a=>a.id===id);
   const svc=id=>cfg.services.find(s=>s.id===id);
   const first=a=>a.name.split(' ')[0];
-  const hoursFor=n=>n in S.hours?S.hours[n]:(cfg.hours[parts(n).w]||null);
+  const hoursFor=n=>{const w=parts(n).w;return n in S.hours?S.hours[n]:w in S.week?S.week[w]:(cfg.hours[w]||null)};
   const gap=(a,b)=>a===b?cfg.buffer:cfg.travel;
 
   /* Why a slot cannot be used, or null when it is free. */
@@ -61,7 +61,7 @@ function create(cfg){
     if(c) return send('owner','#'+a.id+' not confirmed. '+whyText(c,a.start)+' Reply with a different time, or NO.',a.id);
     a.status='confirmed';
     send('owner','Confirmed. '+first(a)+', '+fmt(a.start)+', '+a.area+'. They have been told.',a.id);
-    send('client','You are confirmed with Tanya: '+fmt(a.start)+' in '+a.area+'. She will text you the address. Reply CANCEL if you cannot make it.',a.id);
+    send('client','Lips by Tanya: you are confirmed for '+fmt(a.start)+' in '+a.area+'. She will text you the address. Reply CANCEL if you cannot make it.',a.id);
   }
   function parseDay(s,now){
     const today=dayOf(now); let m;
@@ -79,7 +79,7 @@ function create(cfg){
     expire(now);
     let s=text.trim().toUpperCase().replace(/[.!,]/g,' ').replace(/\s+/g,' ').trim(); const say=b=>send('owner',b);
     if(!s) return;
-    if(/^(HELP|\?|COMMANDS)$/.test(s)) return say('YES or NO: answer a request\n3:30 or FRI 3:30: offer another time\nTODAY, WEEK: see your book\nPENDING: who is waiting\nOFF FRI or OFF FRI 1-3: block time\nOPEN SUN 10-4: add hours\nCANCEL 22: cancel one');
+    if(/^(HELP|\?|COMMANDS)$/.test(s)) return say('YES or NO: answer a request\n3:30 or FRI 3:30: offer another time\nTODAY, WEEK: see your book\nPENDING: who is waiting\nOFF FRI or OFF FRI 1-3: block time\nOPEN SUN 10-4: open one day\nHOURS TUE-SAT 10-6: set your usual week\nCANCEL 22: cancel one');
     const book=(from,to,empty)=>{const l=S.appts.filter(a=>ACTIVE.includes(a.status)&&a.start>=Math.max(from*DAY,from===dayOf(now)?from*DAY:0)&&a.start<to*DAY).sort((a,b)=>a.start-b.start);
       if(!l.length) return say(empty); let d=null; say(l.map(a=>{const n=dayOf(a.start),h=n!==d?(d===null?'':'\n')+fmtD(n)+'\n':'';d=n;return h+fmtT(a.start)+' '+first(a)+', '+a.area+' #'+a.id+(a.status==='confirmed'?'':a.status==='pending'?' (needs your yes)':' (waiting on them)')}).join('\n'))};
     const td=dayOf(now);
@@ -90,6 +90,15 @@ function create(cfg){
     const list=l=>l.map(a=>'#'+a.id+' '+first(a)+', '+fmt(a.start)).join('\n');
     if(s==='PENDING') return say(pend().length?'Waiting on you:\n'+list(pend()):'No one is waiting on you.');
     let m;
+    /* The usual week: HOURS shows it, HOURS TUE-SAT 10-6 sets it, HOURS MON OFF closes a day. */
+    if(m=s.match(/^HOURS\b(.*)$/)){
+      const D='SUN|MON|TUE|WED|THU|FRI|SAT',ix=x=>DN.findIndex(d=>d.toUpperCase()===x),show=()=>[1,2,3,4,5,6,0].map(w=>{const h=w in S.week?S.week[w]:cfg.hours[w];return DN[w]+' '+(h?fmtT(h[0])+' to '+fmtT(h[1]):'closed')}).join('\n');
+      if(!m[1].trim()) return say('Your usual week:\n'+show());
+      const d=m[1].match(new RegExp('^ ('+D+')[A-Z]*(?: ?- ?('+D+')[A-Z]*)?(.*)$')),t=d?times(d[3]):[],off=d&&/^ (OFF|CLOSED)$/.test(d[3]);
+      if(!d||(!off&&(t.length!==2||t[1]<=t[0]))) return say('Try HOURS TUE-SAT 10-6 or HOURS MON OFF.');
+      let w=ix(d[1]);const end=d[2]?ix(d[2]):w;for(let i=0;i<7;i++){S.week[w]=off?null:[t[0],t[1]];if(w===end)break;w=(w+1)%7}
+      return say('Saved. Your usual week:\n'+show()+'\nAppointments already booked stay booked.');
+    }
     if(m=s.match(/^(OFF|BLOCK|OPEN)\b(.*)$/)){
       const n=parseDay(m[2],now),t=times(m[2]),ex=m[1]==='OPEN'?'OPEN SUN 10-4':'OFF FRI or OFF FRI 1-3';
       if(n===null||t.length===1||(m[1]==='OPEN'&&!t.length)) return say('Which '+(n===null?'day':'hours')+'? Try '+ex+'.');
@@ -133,10 +142,16 @@ function create(cfg){
     send('owner','From '+first(a)+' (#'+id+'): '+text.trim()+'\nText them back at '+a.phone,id); say('Passed along to Tanya.');
   }
   /* Holds are not forever: an unanswered request frees its time. */
+  /* Personal details do not outlive their use: finished appointments are dropped after 30 days. */
+  function prune(now){S.appts=S.appts.filter(a=>a.end>now-30*DAY);S.blocks=S.blocks.filter(b=>b.end>now-DAY);for(const d in S.hours)if(+d<dayOf(now)-1)delete S.hours[d]}
   function expire(now){for(const a of S.appts) if((a.status==='pending'||a.status==='offered')&&(now>=a.at+cfg.hold||now>=a.start)){const o=a.status==='offered';a.status='expired';
     send('owner','#'+a.id+' '+first(a)+' expired. '+(o?'They never answered your offer.':'It was not answered in time.')+' The time is open again.',a.id);send('client',fmt(a.start)+' was not confirmed, so the hold has ended. You can pick another time on the site.',a.id)}}
-  return {S,by,slots,conflict,request,owner,client,expire,hoursFor,cfg};
+  return {S,by,slots,conflict,request,owner,client,expire,prune,hoursFor,cfg};
 }
-const api={create,fromDate,dayOf,minOf,parts,fmt,fmtT,fmtD,DAY,DN,MN};
+/* SAMPLE settings until Tanya sets them. She can change the hours herself by text. */
+const SETTINGS={services:[{id:'consult',name:'Consultation',mins:30}],areas:['Gurnee','Waukegan'],hours:{2:[600,1080],3:[600,1080],4:[600,1080],5:[600,1080],6:[600,960]},buffer:15,travel:30,step:30,notice:180,hold:1440};
+/* Illinois time, whatever clock the server or the visitor is on. */
+const local=d=>{const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d||new Date()))p[x.type]=+x.value;return dayNum(p.year,p.month-1,p.day)*DAY+p.hour*60+p.minute};
+const api={SETTINGS,local,create,fromDate,dayOf,minOf,parts,fmt,fmtT,fmtD,DAY,DN,MN};
 if(typeof module!=='undefined') module.exports=api; else root.Engine=api;
 })(this);

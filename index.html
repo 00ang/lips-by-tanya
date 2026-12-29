@@ -18,12 +18,12 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;backgroun
 @media(hover:hover){.btn:hover{background:var(--h,var(--coral))}}.btn:active{background:var(--text)}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .mono{font:600 12px/1.45 'IBM Plex Mono',monospace;letter-spacing:.04em}
-#shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#shell{padding-bottom:0}footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))!important}
 .pad{padding:64px 20px}
 #hero{position:relative;background:#26150f;overflow:hidden}
 #hero .copy{position:absolute;left:0;right:0;bottom:0;padding:0 20px 32px}
 #hero p{margin:12px 0 20px;color:var(--text)}#hero .btn{width:100%}
-#hero picture img{height:clamp(620px,calc(100svh - 76px),760px);object-fit:cover;object-position:50% 0}
+#hero picture img{height:clamp(620px,100svh,760px);object-fit:cover;object-position:50% 0}
 /* booking */
 #book{background:var(--wall2)}#book>p,#book .lead{color:var(--text2);margin-top:12px}
 fieldset{border:0;padding:0;margin-top:32px;min-width:0}legend{font-weight:800;padding:0;margin-bottom:12px}
@@ -54,35 +54,21 @@ ol{list-style:none;padding:0;margin-top:28px}ol li{padding:18px 0;border-top:1.5
 dl{margin-top:28px}dl div{padding:18px 0;border-top:1.5px solid #7D5E54}dt{font-weight:800}dd{margin-left:0}
 #faq{display:flex;flex-direction:column-reverse}#faq .ph{position:relative}#faq .ph img{aspect-ratio:743/571;object-fit:cover}figcaption{position:absolute;left:0;bottom:0;padding:8px 12px;background:var(--wall);color:var(--text)}
 footer{padding:40px 20px 48px;background:#1B0E0B;display:grid;gap:20px;justify-items:start}footer svg{width:72px}footer .btn{--c:var(--lilac);--h:var(--sky)}footer p{color:var(--text2);font-size:15px}
-/* phones */
-#dock{display:none;position:fixed;inset:0 0 calc(64px + env(safe-area-inset-bottom)) 0;background:#160B09;z-index:5;flex-direction:column}
-body[data-v=owner] #dock,body[data-v=client] #dock{display:flex}
-#dock header{padding:14px 20px 12px;background:var(--wall3);display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px}#dock header p{font-size:14px;color:var(--text2);line-height:1.4}
-#log{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
-.m{max-width:84%;padding:10px 14px;border-radius:4px;background:var(--wall3);white-space:pre-line;font-size:16px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}.m.me{align-self:flex-end;background:var(--text);color:var(--ink)}
-#log .empty{color:var(--text2);margin:auto;text-align:center;max-width:16em}
-#chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}#chips button{min-height:44px;padding:0 14px;border-radius:4px;color:var(--ink);font-weight:800;font-size:15px}
-#chips button:nth-child(6n+1){background:var(--mint)}#chips button:nth-child(6n+2){background:var(--coral)}#chips button:nth-child(6n+3){background:var(--sky)}#chips button:nth-child(6n+4){background:var(--pink)}#chips button:nth-child(6n+5){background:var(--lilac)}#chips button:nth-child(6n){background:#F2C4B4}
-@media(hover:hover){#chips button:hover{background:var(--text)}}#chips button:active{background:var(--text)}
-#say{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 16px 14px}#say input{height:48px;border:1px solid #A8877D;border-radius:4px;background:var(--wall);padding:0 14px;min-width:0;font-size:16px}#say .btn{min-height:48px;padding:0 18px;--c:var(--coral);--h:var(--pink)}
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#160B09;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px;align-items:center}
-#bar .mono{padding:0 8px 0 6px;color:var(--text2)}#bar button{min-height:48px;font-size:14px;font-weight:800;border-radius:4px;color:var(--text2);padding:0 2px}#bar button[aria-pressed=true]{background:var(--text);color:var(--ink)}
-.n{display:inline-block;min-width:20px;padding:0 5px;margin-left:5px;border-radius:4px;background:var(--pink);color:var(--ink);font-size:12px;line-height:20px}.n:empty{display:none}
-#reset{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;color:var(--mint)}
-@media(max-width:359px){h1{font-size:40px}#bar .mono{display:none}#bar{grid-template-columns:1fr 1fr 1fr}}
 @media(min-width:520px) and (max-width:759px){#hero picture img{height:max(760px,118vw)}}
 @media(min-width:760px){#how{display:grid!important}.pad{padding:88px 48px}h1{font-size:64px}h2{font-size:44px}
 #hero picture img{height:640px;object-position:100% 0}#hero .copy{padding:0 48px 56px;right:50%}#hero .btn{width:auto}
 .split{display:grid;grid-template-columns:1fr 1fr}.split>.pad{align-self:center}.split .ph{position:relative;min-height:620px}.split .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto!important;object-fit:cover}footer{padding:48px}
 #book .in{max-width:560px}#faq{display:grid}#where{grid-template-columns:1.2fr 1fr}#where .ph{min-height:400px}}
-@media(min-width:1080px){#shell{margin-right:400px;padding-bottom:0}#dock{display:flex!important;left:auto;width:400px;bottom:64px}#bar{left:auto;width:400px;grid-template-columns:auto 1fr 1fr}#bar [data-v=site]{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#preview{margin-top:20px;padding:14px 16px;background:var(--mint);color:var(--ink);font-size:16px;line-height:1.4}#preview[hidden]{display:none}
+.btn[aria-busy=true]{opacity:1;cursor:progress;--c:var(--text2)}.cal.wait .pick{color:var(--text2);text-decoration:none}
 /* ---- one idea: the light comes on ---- */
 h1,h2,blockquote{font-weight:850}h1{font-size:clamp(46px,14.7vw,66px);line-height:.96;letter-spacing:-.035em}h2{font-size:clamp(38px,11.6vw,52px);line-height:.98;letter-spacing:-.03em}blockquote{font-size:clamp(34px,10vw,46px);line-height:1.04;letter-spacing:-.03em}
 .pad{padding:80px 20px}
 .btn .ar{display:inline-block;margin-left:10px;transition:transform .24s var(--ease)}@media(hover:hover){.btn:hover .ar{transform:translateX(5px)}}.btn:active .ar{transform:translateX(5px)}.btn:active{transform:scale(.98)}
-#hero{height:clamp(600px,calc(100svh - 76px),860px)}#hero picture,#hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#hero picture img{height:100%!important}
+#hero{height:clamp(600px,100svh,860px)}#hero picture,#hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#hero picture img{height:100%!important}
 .js #hero picture{opacity:0}.js #hero.flat picture{opacity:1}#hero.live picture{display:none}
 #hero h1 span{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}#hero h1 b{display:block;font-weight:inherit}
 @keyframes up{from{transform:translateY(105%)}}@keyframes in{from{opacity:0;transform:translateY(14px)}}
@@ -122,10 +108,8 @@ blockquote span{white-space:nowrap}.js blockquote span{color:#A98C83;transition:
 #faq .ph canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s linear;touch-action:pan-y}#faq .ph canvas.live{opacity:1}#faq figcaption{z-index:1}
 /* sign-off */
 footer{padding:72px 20px 56px;gap:28px;overflow:hidden}footer svg{width:min(100%,560px)!important;overflow:visible}footer .off{stroke:#4A332C}footer .lit{stroke:#FFB7A4;stroke-dasharray:100;stroke-dashoffset:0}.js footer .lit{stroke-dashoffset:100;transition:stroke-dashoffset 1.5s var(--ease)}.js footer.seen .lit{stroke-dashoffset:0}.js footer .lit+.lit{transition-delay:.5s}
-/* phones */
-@keyframes sheet{from{transform:translateY(28px);opacity:0}}@media(max-width:1079px){.js body[data-v=owner] #dock,.js body[data-v=client] #dock{animation:sheet .28s var(--ease)}}
-.js .m.fresh{animation:in .3s var(--ease) calc(var(--i)*140ms) backwards}
-@keyframes ring{0%{transform:scale(.4)}}.js .n.ping{animation:ring .3s var(--ease)}
+@keyframes ring{0%{transform:scale(.4)}}
+.m{padding:10px 14px;border-radius:4px;background:var(--wall3);font-weight:600}.m.me{background:var(--text);color:var(--ink)}
 @media(max-width:359px){#stage .m{font-size:14px}}
 @media(min-width:760px){.pad{padding:112px 48px}h1{font-size:72px}h2{font-size:58px}blockquote{font-size:50px}
 #hero{height:680px}#hero .copy{right:46%}
@@ -150,27 +134,28 @@ footer{padding:72px 20px 56px;gap:28px;overflow:hidden}footer svg{width:min(100%
 #gloss-fig{transform:rotate(calc(var(--s,0)*-5deg)) scale(calc(1.02 - var(--s,0)*.05))}#gloss-fig figcaption{left:auto;right:calc(8% + 20px);bottom:-14px;padding:0;background:none;color:var(--text2);transform:rotate(calc(var(--s,0)*5deg))}#faq .pad{padding-top:56px}
 @media(min-width:760px){#tanya{display:grid;grid-template-columns:1.1fr 1fr;align-items:end}#portrait{width:100%}#tanya .pad{align-self:center;padding:112px 48px 112px 96px}.hi{bottom:0}#portrait .glow{-webkit-mask:linear-gradient(90deg,#000 80%,#0000);mask:linear-gradient(90deg,#000 80%,#0000)}#portrait .her{-webkit-mask:linear-gradient(90deg,#000 91%,#0000);mask:linear-gradient(90deg,#000 91%,#0000)}
 #where{padding-top:0}#where{align-items:center}#smile{width:auto;margin:56px 0 56px 40px;aspect-ratio:1.5}#where .pad{padding:48px}
-#faq{display:grid!important;grid-template-columns:1fr 1.1fr;align-items:center}#faq .pad{order:-1;padding:112px 48px}#gloss-fig{width:112%;margin:0}#gloss-fig figcaption{right:22%}}
+#faq{display:grid!important;grid-template-columns:1fr 1.1fr;align-items:center}#faq .pad{order:-1;padding:112px 48px}#gloss-fig{width:112%;margin:0}#gloss-fig figcaption{right:22%;bottom:4px}}
+@media(min-width:1000px){#book .in{max-width:1200px}#form{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto 1fr;column-gap:80px}#form fieldset{grid-column:1}#who{grid-column:2!important;grid-row:1/span 3;margin-top:20px!important}#status{max-width:640px}}
 @media(prefers-reduced-motion:reduce){.js .z{stroke-dashoffset:0}.js .glow{opacity:1}.js .hi{clip-path:none}.js #smile{-webkit-mask-size:100% 100%;mask-size:100% 100%}.js #smile img{transform:none}}
 @media(prefers-reduced-motion:reduce){.js *,.js *::before,.js *::after{animation:none!important;transition:none!important}.js .light img{-webkit-mask:none;mask:none;transform:none}.js .rise{opacity:1;transform:none}.js .town b{transform:none}.js footer .lit{stroke-dashoffset:0}.js blockquote span,.js #steps h3{color:var(--text)}}
-</style></head><body data-v="site">
+</style></head><body>
 <div id="shell"><main>
 <section id="hero"><picture><source media="(min-width:760px)" srcset="hero-w.avif"><img src="hero.avif" alt="Pink neon sign on a dark brown wall: Lips By Tanya, with a pair of lips below it"></picture><canvas id="sign" aria-hidden="true"></canvas>
 <div class="copy"><h1><span><b>Enhanced,</b></span> <span><b>not changed.</b></span></h1><p>Lip consultations in Gurnee and Waukegan, by appointment.</p><a class="btn" href="#book">Pick a time<span class="ar" aria-hidden="true">→</span></a></div></section>
 
-<section id="book" class="pad"><div class="in"><h2>Book a consultation</h2><p class="lead">30 minutes with Tanya. A conversation, not a treatment.</p>
+<section id="book" class="pad"><div class="in"><h2>Book a consultation</h2><p class="lead">30 minutes with Tanya. A conversation, not a treatment.</p><p id="preview" hidden>Preview. Online booking isn’t open yet, so nothing you enter here is sent or saved. To reach Tanya now, message <a href="https://www.instagram.com/lipsbytanya" target="_blank" rel="noopener">@lipsbytanya</a>.</p>
 <div id="prog"><svg viewBox="0 0 200 110" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="off" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="off" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/><path class="lit" pathLength="100" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="lit" pathLength="100" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/></svg><p id="pt"></p></div>
 <form id="form" novalidate>
 <fieldset><legend>Where</legend><div class="two" id="areas"></div></fieldset>
 <fieldset><legend>Day</legend><div class="cal" id="cal"></div></fieldset>
 <fieldset id="tf"><legend id="tl">Time</legend><div class="times" id="times"></div><p class="note" id="tn"></p></fieldset>
-<fieldset id="who" hidden><legend>You</legend>
-<button type="button" class="fill" id="fill">Demo: fill in a sample client</button>
+<fieldset id="who"><legend>You</legend>
+<p class="note" style="margin-top:0">Tanya confirms by text, so use a number you can text from.</p>
 <label class="f">Name<input id="name" autocomplete="name" maxlength="60"></label><p class="err" id="e-name" role="alert"></p>
 <label class="f">Mobile number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(847) 555-0100"></label><p class="err" id="e-phone" role="alert"></p>
 <label class="f">Anything Tanya should know? (optional)<input id="note" maxlength="140"></label>
-<label class="ck"><input type="checkbox" id="ok"><span>Text me about this appointment. Message and data rates may apply. Reply STOP to opt out or HELP for help.</span></label><p class="err" id="e-ok" role="alert"></p>
-<button class="btn" id="send">Ask for this time</button><p class="err" id="e-send" role="alert"></p></fieldset></form>
+<label class="ck"><input type="checkbox" id="ok"><span>Text me about this appointment. Message and data rates may apply. Reply STOP to opt out or HELP for help. <a href="privacy.html">Privacy and texts</a></span></label><p class="err" id="e-ok" role="alert"></p>
+<input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" id="send">Ask for this time</button><p class="err" id="e-send" role="alert"></p></fieldset></form>
 <div id="status" hidden aria-live="polite"><div class="lamp"><img src="lips0.avif" alt=""><img class="on" src="lips1.avif" alt=""></div><h3 id="st"></h3><p id="sp"></p><div class="row" id="sr"></div></div>
 </div></section>
 
@@ -191,91 +176,8 @@ footer{padding:72px 20px 56px;gap:28px;overflow:hidden}footer svg{width:min(100%
 <section id="faq"><figure id="gloss-fig"><img src="lips-cut.avif" alt="Illustration of glossy rose-colored lips" loading="lazy"><canvas id="gloss" aria-hidden="true"></canvas><figcaption class="mono">Illustration, not a client</figcaption></figure><div class="pad"><h2>Before you book</h2><div id="qas"><div class="qa"><h3><button aria-expanded="true" aria-controls="q0">Is my time confirmed right away?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button></h3><div class="an open" id="q0"><p>No. It is held for you, and it is confirmed when Tanya says yes. If she doesn’t answer within a day, the hold ends and we text you.</p></div></div><div class="qa"><h3><button aria-expanded="false" aria-controls="q1">What happens at the consultation?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button></h3><div class="an" id="q1"><p>You talk with Tanya about what you want and ask her anything. Nothing is done to your lips that day.</p></div></div><div class="qa"><h3><button aria-expanded="false" aria-controls="q2">What if I need to cancel?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button></h3><div class="an" id="q2"><p>Reply CANCEL to any text about your appointment.</p></div></div></div></div>
 </section></main>
 <footer><svg viewBox="0 0 200 110" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="off" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="off" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/><path class="lit" pathLength="100" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="lit" pathLength="100" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/></svg>
-<a class="btn" href="https://www.instagram.com/lipsbytanya" target="_blank" rel="noopener">@lipsbytanya on Instagram</a><p>Lips by Tanya. Gurnee and Waukegan, Illinois.<br>Jesus is King.</p></footer></div>
+<a class="btn" href="https://www.instagram.com/lipsbytanya" target="_blank" rel="noopener">@lipsbytanya on Instagram</a><p>Lips by Tanya. Gurnee and Waukegan, Illinois.<br>Jesus is King.</p><p><a href="privacy.html">Privacy and texts</a></p></footer></div>
 
-<section id="dock" aria-label="Simulated phone"><header><h3 id="dh"></h3><button id="reset">Start over</button><p id="dp"></p></header><div id="log" role="log" aria-live="polite" tabindex="0"></div><div id="chips"></div><form id="say"><input id="txt" aria-label="Text message" placeholder="Text message" autocomplete="off"><button class="btn">Send</button></form></section>
-<nav id="bar" aria-label="Demo views"><span class="mono">DEMO</span><button data-v="site">Site</button><button data-v="owner">Tanya<span class="n" id="n-owner"></span></button><button data-v="client">Client<span class="n" id="n-client"></span></button></nav>
 <script src="engine.js"></script>
-<script>
-/* SAMPLE settings: hours, drive time and buffer are placeholders until Tanya sets them. */
-const CFG={services:[{id:'consult',name:'Consultation',mins:30}],areas:['Gurnee','Waukegan'],
-hours:{2:[600,1080],3:[600,1080],4:[600,1080],5:[600,1080],6:[600,960]},buffer:15,travel:30,step:30,notice:180,hold:1440};
-const $=i=>document.getElementById(i),now=()=>Engine.fromDate(new Date());
-let E,area,day,time,mine,logs,seen,phone='owner',was={},shown={owner:0,client:0};
-const btn=(txt,cls,on,pressed)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;b.onclick=on;if(pressed!=null)b.setAttribute('aria-pressed',pressed);return b};
-function start(){
-  E=Engine.create(CFG);area='Gurnee';time=mine=null;logs={owner:[],client:[]};seen={owner:0,client:0};shown={owner:0,client:0};was={};
-  const t=Engine.dayOf(now());let k=0;
-  /* Sample book, so the cross-check has something to check against. */
-  for(let i=1;i<12&&k<4;i++){const n=t+i,s=[[660,'Dana','Gurnee'],[840,'Renee','Waukegan'],[720,'Ari','Waukegan'],[900,'Jo','Gurnee']][k];if(CFG.hours[Engine.parts(n).w]){E.S.appts.push({id:E.S.next++,service:'consult',mins:30,start:n*1440+s[0],end:n*1440+s[0]+30,area:s[2],name:s[1]+' (sample)',phone:'',status:'confirmed',at:0});if(k!==0)k++;else k=1;if(k===2){E.S.appts.push({id:E.S.next++,service:'consult',mins:30,start:n*1440+960,end:n*1440+990,area:'Gurnee',name:'Lee (sample)',phone:'',status:'confirmed',at:0})}}}
-  day=null;for(let i=0;i<21&&day===null;i++)if(E.slots(t+i,'consult',area,now()).length)day=t+i;
-  ['name','phone','note'].forEach(i=>$(i).value='');$('ok').checked=false;errs();draw()
-}
-const errs=(o={})=>['name','phone','ok','send'].forEach(i=>$('e-'+i).textContent=o[i]||'');
-function pump(){for(const m of E.S.out.splice(0)){if(m.to==='owner'||m.id===mine)logs[m.to].push({b:m.body})}}
-function draw(){
-  E.expire(now());pump();
-  const n=now(),t=Engine.dayOf(n);
-  $('areas').replaceChildren(...CFG.areas.map(a=>btn(a,'pick',()=>{area=a;if(time&&!E.slots(day,'consult',a,now()).includes(time))time=null;draw()},a===area)));
-  const cal=[];for(let i=0;i<7;i++){const s=document.createElement('span');s.className='wd mono';s.textContent=Engine.DN[Engine.parts(t+i).w];cal.push(s)}
-  for(let i=0;i<21;i++){const d=t+i,p=Engine.parts(d),b=btn(p.d,'pick',()=>{day=d;time=null;draw()},d===day);b.setAttribute('aria-label',Engine.fmtD(d));if(p.d===1||i===0){const s=document.createElement('small');s.textContent=Engine.MN[p.m];b.prepend(s)}b.disabled=!E.slots(d,'consult',area,n).length;cal.push(b)}
-  $('cal').replaceChildren(...cal);
-  const sl=day===null?[]:E.slots(day,'consult',area,n);if(time&&!sl.includes(time))time=null;
-  $('tl').textContent=day===null?'Time':'Time on '+Engine.fmtD(day);
-  $('times').replaceChildren(...sl.map(s=>btn(Engine.fmtT(s),'pick',()=>{time=s;draw()},s===time)));
-  $('tn').textContent=sl.length?'':'Nothing open that day in '+area+'. Try another day.';
-  $('who').hidden=!time;if(time)$('send').textContent='Ask for '+Engine.fmtT(time);
-  /* Only what just changed moves. */
-  if(was.area!=null){if(was.area!==area)mark('areas');if(was.day!==day)mark('cal');if(time&&was.time!==time)mark('times')}
-  const key=area+day+sl.length;$('times').classList.toggle('deal',was.key!=null&&was.key!==key);[...$('times').children].forEach((b,i)=>b.style.setProperty('--i',i));
-  if(time&&was.time!==time)$('send').innerHTML='<span>Ask for&nbsp;<span class="clip"><span class="flip">'+Engine.fmtT(time)+'</span></span></span>';
-  was={area,day,time,key};prog();status();phones()
-}
-const mark=id=>{const b=$(id).querySelector('[aria-pressed=true]');if(b)b.classList.add('new')};
-function prog(){const d=$('phone').value.replace(/\D/g,'').length>=10&&$('name').value.trim()&&$('ok').checked,n=!day?25:!time?50:!d?75:100;
-  $('prog').style.setProperty('--p',n);$('prog').hidden=!!mine;$('pt').textContent=area+(day?', '+Engine.fmtD(day):'')+(time?', '+Engine.fmtT(time):'')+(n===100?'. Ready to send.':n===75?'':'. Pick a time.')}
-['name','phone','ok'].forEach(i=>$(i).addEventListener('input',prog));
-function status(){
-  const a=mine&&E.by(mine);$('form').hidden=!!a;$('status').hidden=!a;if(!a){$('book').classList.remove('won');$('status').classList.remove('lit');return}
-  const w=Engine.fmt(a.start)+' in '+a.area,again=()=>btn('Pick another time','btn',()=>{mine=null;time=null;logs.client=[];seen.client=shown.client=0;draw();$('book').scrollIntoView()}),r=[];
-  const won=a.status==='confirmed',seeing=wide.matches||document.body.dataset.v==='site';$('status').classList.toggle('lit',won&&seeing);$('book').classList.toggle('won',won&&seeing);if(won&&seeing&&!a.rang){a.rang=1;navigator.vibrate?.([20,60,30])}
-  let h,p;
-  if(a.status==='pending'){h='Held for you';p=w+'. The lips light up when Tanya says yes.';const b=btn('Demo: open Tanya’s phone','btn',()=>view('owner'));b.style='--c:var(--mint);--h:var(--sky)';r.push(b)}
-  else if(a.status==='offered'){h='Tanya offered another time';p=w+' instead of '+Engine.fmt(a.was)+'.';const y=btn('Take '+Engine.fmtT(a.start),'btn',()=>{logs.client.push({b:'YES',me:1});E.client(mine,'yes',now());draw()}),z=btn('Pass','btn',()=>{logs.client.push({b:'NO',me:1});E.client(mine,'no',now());draw()});y.style='--c:var(--mint);--h:var(--sky)';z.style='--c:var(--lilac);--h:var(--coral)';r.push(y,z)}
-  else if(a.status==='confirmed'){h='You’re booked';p=w+'. Tanya will text you the address.';const b=btn('Demo: book another','btn',again().onclick);b.style='--c:var(--lilac);--h:var(--sky)';r.push(b)}
-  else{h=a.status==='expired'?'The hold ended':'That time is not booked';p=Engine.fmt(a.start)+' did not work out. Other times are open.';r.push(again())}
-  $('st').textContent=h;$('sp').textContent=p;$('sr').replaceChildren(...r)
-}
-const wide=matchMedia('(min-width:1080px)');
-function phones(){
-  const v=document.body.dataset.v,open=wide.matches||v!=='site';if(open)seen[phone]=logs[phone].length;
-  for(const k of ['owner','client']){const c=logs[k].slice(seen[k]).filter(m=>!m.me).length;const g=$('n-'+k),t=String(c||'');if(g.textContent!==t){g.textContent=t;g.classList.remove('ping');void g.offsetWidth;g.classList.add('ping')}}
-  document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(wide.matches?phone:v)));
-  $('dh').textContent=phone==='owner'?'Tanya’s phone':'The client’s phone';$('dp').textContent=phone==='owner'?'Texts are simulated. She runs her book from here.':'Texts are simulated. This is what the client sees.';
-  const l=logs[phone].map(m=>{const d=document.createElement('div');d.className='m'+(m.me?' me':'');d.textContent=m.b;return d});
-  if(open){l.slice(shown[phone]).forEach((d,i)=>{d.classList.add('fresh');d.style.setProperty('--i',i)});shown[phone]=l.length}
-  if(!l.length){const d=document.createElement('p');d.className='empty';d.textContent=phone==='owner'?'No requests yet. Ask for a time on the site, or try WEEK below.':'Texts arrive here after you ask for a time.';l.push(d)}
-  $('log').replaceChildren(...l);$('log').scrollTop=1e6;
-  const a=mine&&E.by(mine),p=E.S.appts.some(x=>x.status==='pending');
-  const c=phone==='owner'?[...(p?['YES','NO','3:30']:[]),'WEEK','OFF FRI','HELP']:!a?[]:a.status==='offered'?['YES','NO']:['pending','confirmed'].includes(a.status)?['CANCEL']:[];
-  $('chips').replaceChildren(...c.map(x=>btn(x,'',()=>text(x))));$('txt').disabled=phone==='client'&&!a;
-}
-function text(s){if(!s.trim())return;logs[phone].push({b:s,me:1});phone==='owner'?E.owner(s,now()):E.client(mine,s,now());draw()}
-function view(v){document.body.dataset.v=v;if(v!=='site')phone=v;phones();if(v==='site'&&mine){$('status').scrollIntoView({block:'center',behavior:'instant'});status()}}
-document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>view(b.dataset.v));
-$('say').onsubmit=e=>{e.preventDefault();const s=$('txt').value;$('txt').value='';text(s)};
-$('reset').onclick=()=>{start();view(wide.matches?'owner':'site');$('book').scrollIntoView()};
-$('fill').onclick=()=>{$('name').value='Mia Sample';$('phone').value='(847) 555-0100';$('ok').checked=true;errs();prog()};
-$('form').onsubmit=e=>{e.preventDefault();const o={},d=$('phone').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
-  if(!$('name').value.trim())o.name='Enter your name.';if(d.length!==10)o.phone='Enter a 10-digit mobile number.';if(!$('ok').checked)o.ok='Tanya confirms by text, so this box is needed.';
-  errs(o);if(Object.keys(o).length)return $(Object.keys(o)[0]).focus();
-  const r=E.request({service:'consult',start:time,area,name:$('name').value,phone:'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6),note:$('note').value},now());
-  if(!r.ok){time=null;draw();$('tn').textContent='That time was just taken. Pick another.';return}
-  mine=r.appt.id;logs.client=[];seen.client=shown.client=0;draw();$('status').scrollIntoView({block:'center'})};
-wide.onchange=()=>{status();phones()};
-document.querySelectorAll('.town').forEach(b=>b.onclick=()=>{if(mine){$('book').scrollIntoView();return}area=b.dataset.a;if(time&&!E.slots(day,'consult',area,now()).includes(time))time=null;draw();$('cal').closest('fieldset').scrollIntoView()});
-document.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$(b.getAttribute('aria-controls')).classList.toggle('open',o)});
-setInterval(()=>{const n=E.S.appts.map(a=>a.status).join();E.expire(now());if(n!==E.S.appts.map(a=>a.status).join())draw()},30000);
-start();
-</script>
+<script src="booking.js"></script>
 <script src="motion.js"></script><script src="light.js"></script></body></html>
