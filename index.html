@@ -2,10 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lips by Tanya</title><meta name="description" content="Lip consultations in Gurnee and Waukegan, Illinois, by appointment."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#241411">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -45 200 200'%3E%3Crect y='-45' width='200' height='200' fill='%23241411'/%3E%3Cg fill='none' stroke='%23FF9C82' stroke-width='13' stroke-linejoin='round'%3E%3Cpath d='M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z'/%3E%3Cpath d='M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="libre-franklin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="sign-tubes.avif" as="image"><script>document.documentElement.className="js"</script>
 <style>
-@font-face{font-family:'Libre Franklin';font-weight:600;font-display:swap;src:url(libre-franklin-600.woff2)}
-@font-face{font-family:'Libre Franklin';font-weight:700;font-display:swap;src:url(libre-franklin-700.woff2)}
-@font-face{font-family:'Libre Franklin';font-weight:800;font-display:swap;src:url(libre-franklin-800.woff2)}
+@font-face{font-family:'Libre Franklin';font-weight:600 900;font-display:swap;src:url(libre-franklin.woff2)}
 @font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(ibm-plex-mono-600.woff2)}
 
 :root{--wall:#241411;--wall2:#32201B;--wall3:#44302A;--text:#FFF1EB;--text2:#E3C9BF;--ink:#1F0F0C;
@@ -16,7 +15,7 @@ h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balanc
 p{max-width:36em;text-wrap:pretty}img{display:block;width:100%}a{color:inherit}
 button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;touch-action:manipulation}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:4px;background:var(--c,var(--pink));color:var(--ink);font-weight:800;text-decoration:none;transition:background-color .24s var(--ease)}
-.btn:hover{background:var(--h,var(--coral))}.btn:active{background:var(--text)}
+@media(hover:hover){.btn:hover{background:var(--h,var(--coral))}}.btn:active{background:var(--text)}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .mono{font:600 12px/1.45 'IBM Plex Mono',monospace;letter-spacing:.04em}
 #shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -30,7 +29,7 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;backgroun
 fieldset{border:0;padding:0;margin-top:32px;min-width:0}legend{font-weight:800;padding:0;margin-bottom:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 .pick{min-height:52px;background:var(--wall3);font-weight:700;padding:4px;transition:background-color .12s var(--ease)}
-.pick:hover{background:#5A423A}.pick[aria-pressed=true]{background:var(--text);color:var(--ink)}
+@media(hover:hover){.pick:hover:not([aria-pressed=true]):not(:disabled){background:#5A423A}}.pick[aria-pressed=true]{background:var(--text);color:var(--ink)}
 .cal .wd{text-align:center;color:var(--text2);padding-bottom:6px}
 .cal .pick{min-height:54px;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums}.cal small{display:block;font-size:11px;font-weight:700}
 .pick:disabled{background:none;color:#AD9088;cursor:default;text-decoration:line-through;text-decoration-thickness:1px}
@@ -64,7 +63,7 @@ body[data-v=owner] #dock,body[data-v=client] #dock{display:flex}
 #log .empty{color:var(--text2);margin:auto;text-align:center;max-width:16em}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}#chips button{min-height:44px;padding:0 14px;border-radius:4px;color:var(--ink);font-weight:800;font-size:15px}
 #chips button:nth-child(6n+1){background:var(--mint)}#chips button:nth-child(6n+2){background:var(--coral)}#chips button:nth-child(6n+3){background:var(--sky)}#chips button:nth-child(6n+4){background:var(--pink)}#chips button:nth-child(6n+5){background:var(--lilac)}#chips button:nth-child(6n){background:#F2C4B4}
-#chips button:hover{background:var(--text)}
+@media(hover:hover){#chips button:hover{background:var(--text)}}#chips button:active{background:var(--text)}
 #say{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 16px 14px}#say input{height:48px;border:1px solid #A8877D;border-radius:4px;background:var(--wall);padding:0 14px;min-width:0;font-size:16px}#say .btn{min-height:48px;padding:0 18px;--c:var(--coral);--h:var(--pink)}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#160B09;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px;align-items:center}
 #bar .mono{padding:0 8px 0 6px;color:var(--text2)}#bar button{min-height:48px;font-size:14px;font-weight:800;border-radius:4px;color:var(--text2);padding:0 2px}#bar button[aria-pressed=true]{background:var(--text);color:var(--ink)}
@@ -78,12 +77,71 @@ body[data-v=owner] #dock,body[data-v=client] #dock{display:flex}
 #book .in{max-width:560px}#faq{display:grid}#where{grid-template-columns:1.2fr 1fr}#where .ph{min-height:400px}}
 @media(min-width:1080px){#shell{margin-right:400px;padding-bottom:0}#dock{display:flex!important;left:auto;width:400px;bottom:64px}#bar{left:auto;width:400px;grid-template-columns:auto 1fr 1fr}#bar [data-v=site]{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- one idea: the light comes on ---- */
+h1,h2,blockquote{font-weight:850}h1{font-size:clamp(46px,14.7vw,66px);line-height:.96;letter-spacing:-.035em}h2{font-size:clamp(38px,11.6vw,52px);line-height:.98;letter-spacing:-.03em}blockquote{font-size:clamp(34px,10vw,46px);line-height:1.04;letter-spacing:-.03em}
+.pad{padding:80px 20px}
+.btn .ar{display:inline-block;margin-left:10px;transition:transform .24s var(--ease)}@media(hover:hover){.btn:hover .ar{transform:translateX(5px)}}.btn:active .ar{transform:translateX(5px)}.btn:active{transform:scale(.98)}
+#hero{height:clamp(600px,calc(100svh - 76px),860px)}#hero picture,#hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#hero picture img{height:100%!important}
+.js #hero picture{opacity:0}.js #hero.flat picture{opacity:1}#hero.live picture{display:none}
+#hero h1 span{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}#hero h1 b{display:block;font-weight:inherit}
+@keyframes up{from{transform:translateY(105%)}}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.js #hero h1 b{animation:up .72s var(--ease) .15s backwards}.js #hero h1 span+span b{animation-delay:.27s}.js #hero p,.js #hero .btn{animation:in .6s var(--ease) .5s backwards}.js #hero .btn{animation-delay:.62s}
+/* booking: the lips draw themselves as the request fills in */
+#prog{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;margin:24px -20px 0;padding:10px 20px;background:var(--wall2)}#prog[hidden]{display:none}
+#prog svg{width:64px;overflow:visible}#prog .off{stroke:#7D5E54}#prog .lit{stroke:#FFB7A4;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0));transition:stroke-dashoffset .48s var(--ease)}
+#prog p{font-weight:800;font-size:16px;line-height:1.3}#prog fieldset,#form fieldset:first-of-type{margin-top:20px}
+#form fieldset{scroll-margin-top:84px}
+@keyframes catch{0%{background:var(--coral);transform:scale(.93)}}.js .pick.new{animation:catch .32s var(--ease)}.pick:active{transform:scale(.96)}
+@keyframes deal{from{opacity:0;transform:translateY(10px)}}.js .times.deal .pick{animation:deal .3s var(--ease) calc(var(--i)*18ms) backwards}
+.js #who:not([hidden]){animation:deal .42s var(--ease)}
+.js .flip{display:inline-block;animation:up .28s var(--ease)}.clip{display:inline-block;overflow:hidden;vertical-align:bottom}
+#book{transition:background-color .9s var(--ease)}#book.won{background:#4A1F16}#book.won #prog{background:#4A1F16}
+#status .lamp{margin:0 -20px}#status h3{font-size:clamp(38px,11.6vw,52px);font-weight:850;line-height:.98;letter-spacing:-.03em}
+@keyframes strike{0%{opacity:0}14%{opacity:.75}32%{opacity:.3}62%,100%{opacity:1}}.lit .lamp .on{opacity:1}.js .lit .lamp .on{animation:strike .7s linear}
+.js .lit h3,.js .lit h3+p{animation:in .5s var(--ease) .35s backwards}
+/* pictures: dark room, then the light crosses it */
+@property --x{syntax:'<percentage>';inherits:false;initial-value:-40%}
+.light{position:relative;background:var(--wall)}.js .light img{--x:-40%;-webkit-mask:linear-gradient(100deg,#000 var(--x),rgb(0 0 0/.16) calc(var(--x) + 38%));mask:linear-gradient(100deg,#000 var(--x),rgb(0 0 0/.16) calc(var(--x) + 38%));transform:scale(1.07);transition:--x 1.15s var(--ease),transform 1.5s var(--ease)}.js .light.seen img{--x:102%;transform:none}
+blockquote span{white-space:nowrap}.js blockquote span{color:#A98C83;transition:color .3s linear}.js blockquote span.on{color:var(--text)}
+.js .rise{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.js .rise.seen{opacity:1;transform:none}
+/* how it works: a small stage that holds while the steps pass */
+#how{display:block!important}#howtop{display:flex;flex-direction:column}#story{position:relative;padding:0 20px 72px}
+#stage{position:sticky;top:0;z-index:2;margin:0 -20px;background:#26150F;overflow:hidden;box-shadow:0 0 0 1px var(--wall)}#stage{padding-top:44px}#stage .lamp{overflow:visible;background:none}#stage .lamp img{aspect-ratio:800/400;-webkit-mask:linear-gradient(#0000,#000 22%,#000 88%,#0000);mask:linear-gradient(#0000,#000 22%,#000 88%,#0000)}
+#stage .m{position:absolute;max-width:none;font-size:15px;padding:8px 12px;line-height:1.3;opacity:0;transform:translateY(12px);transition:opacity .3s var(--ease),transform .3s var(--ease)}#stage .a{left:16px;top:14px}#stage .b{right:16px;bottom:16px}#stage .tag{position:absolute;right:16px;top:24px;color:var(--text2)}
+#stage[data-s="1"] .a,#stage[data-s="2"] .m,#stage[data-s="3"] .m{opacity:1;transform:none}#stage[data-s="3"] .on{opacity:1}.js #stage[data-s="3"] .on{animation:strike .7s linear}
+#steps{margin:0;padding-top:12px}#steps li{border:0;padding:44px 0;min-height:40svh;display:flex;flex-direction:column;justify-content:center}#steps li:last-child{min-height:26svh}#steps h3{font-size:30px;font-weight:850;line-height:1.05;letter-spacing:-.02em}#steps p{font-size:19px;line-height:1.45;margin-top:10px}
+.js #steps h3{color:#A98C83;transition:color .3s linear}.js #steps .on h3{color:var(--text)}
+/* towns are the buttons */
+#where .pad{padding-bottom:0}#towns{display:grid;margin-top:28px}
+.town{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;min-height:104px;padding:0 20px;background:var(--c);color:var(--ink);text-align:left;font-weight:850;font-size:clamp(44px,13.6vw,64px);letter-spacing:-.04em;line-height:1;transition:background-color .24s var(--ease)}.town:active{background:var(--text)}.town i{font-style:normal;transition:transform .24s var(--ease)}.town:active i{transform:translateX(6px)}@media(hover:hover){.town:hover{background:var(--text)}.town:hover i{transform:translateX(6px)}}
+.js .town span{display:block;overflow:hidden;padding:.06em 0 .12em}.js .town b{display:block;font-weight:inherit;transform:translateY(120%);transition:transform .7s var(--ease)}.js .town.seen b{transform:none}.js .town+.town b{transition-delay:.1s}.town b{font-weight:inherit}
+/* questions */
+.qa{border-top:1.5px solid #7D5E54}.qa:last-child{border-bottom:1.5px solid #7D5E54}.qa button{display:grid;grid-template-columns:1fr 24px;gap:16px;align-items:center;width:100%;min-height:72px;padding:14px 0;text-align:left;font-weight:800;font-size:19px;line-height:1.25}.qa svg{width:24px;stroke:var(--coral);stroke-width:3;transition:transform .3s var(--ease)}.qa button[aria-expanded=true] svg{transform:rotate(45deg)}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}.qa .an>p{overflow:hidden;visibility:hidden;color:var(--text2);transition:visibility .32s}.qa .open{grid-template-rows:1fr}.qa .open>p{visibility:visible}.qa .an>p::after{content:'';display:block;height:20px}#qas{margin-top:28px}
+#faq .ph canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s linear;touch-action:pan-y}#faq .ph canvas.live{opacity:1}#faq figcaption{z-index:1}
+/* sign-off */
+footer{padding:72px 20px 56px;gap:28px;overflow:hidden}footer svg{width:min(100%,560px)!important;overflow:visible}footer .off{stroke:#4A332C}footer .lit{stroke:#FFB7A4;stroke-dasharray:100;stroke-dashoffset:0}.js footer .lit{stroke-dashoffset:100;transition:stroke-dashoffset 1.5s var(--ease)}.js footer.seen .lit{stroke-dashoffset:0}.js footer .lit+.lit{transition-delay:.5s}
+/* phones */
+@keyframes sheet{from{transform:translateY(28px);opacity:0}}@media(max-width:1079px){.js body[data-v=owner] #dock,.js body[data-v=client] #dock{animation:sheet .28s var(--ease)}}
+.js .m.fresh{animation:in .3s var(--ease) calc(var(--i)*140ms) backwards}
+@keyframes ring{0%{transform:scale(.4)}}.js .n.ping{animation:ring .3s var(--ease)}
+@media(max-width:359px){#stage .m{font-size:14px}}
+@media(min-width:760px){.pad{padding:112px 48px}h1{font-size:72px}h2{font-size:58px}blockquote{font-size:50px}
+#hero{height:680px}#hero .copy{right:46%}
+#prog{margin:24px 0 0;padding:10px 0}#status .lamp{margin:0}#status h3{font-size:52px}
+.split .light{min-height:660px}#howtop{display:grid;grid-template-columns:1fr 1fr}#howtop>.pad{align-self:center}
+#story{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:0 48px 96px}#stage{order:2;margin:0;align-self:start;top:calc(50svh - 170px)}#steps li{min-height:56svh}
+#where{display:grid;grid-template-columns:1.25fr 1fr}#where .ph{min-height:0!important}#where .ph img{aspect-ratio:570/400}#where .pad{padding:48px;align-self:center}#towns{grid-column:1/-1;margin:0;grid-template-columns:1fr 1fr}.town{min-height:180px;padding:0 48px;font-size:72px}
+#faq .ph{min-height:660px}footer{padding:96px 48px 72px}}
+@media(prefers-reduced-motion:reduce){.js *,.js *::before,.js *::after{animation:none!important;transition:none!important}.js .light img{-webkit-mask:none;mask:none;transform:none}.js .rise{opacity:1;transform:none}.js .town b{transform:none}.js footer .lit{stroke-dashoffset:0}.js blockquote span,.js #steps h3{color:var(--text)}}
 </style></head><body data-v="site">
 <div id="shell"><main>
-<section id="hero"><picture><source media="(min-width:760px)" srcset="hero-w.avif"><img src="hero.avif" alt="Pink neon sign on a dark brown wall: Lips By Tanya, with a pair of lips below it"></picture>
-<div class="copy"><h1>Enhanced, not changed.</h1><p>Lip consultations in Gurnee and Waukegan, by appointment.</p><a class="btn" href="#book">Pick a time</a></div></section>
+<section id="hero"><picture><source media="(min-width:760px)" srcset="hero-w.avif"><img src="hero.avif" alt="Pink neon sign on a dark brown wall: Lips By Tanya, with a pair of lips below it"></picture><canvas id="sign" aria-hidden="true"></canvas>
+<div class="copy"><h1><span><b>Enhanced,</b></span> <span><b>not changed.</b></span></h1><p>Lip consultations in Gurnee and Waukegan, by appointment.</p><a class="btn" href="#book">Pick a time<span class="ar" aria-hidden="true">→</span></a></div></section>
 
 <section id="book" class="pad"><div class="in"><h2>Book a consultation</h2><p class="lead">30 minutes with Tanya. A conversation, not a treatment.</p>
+<div id="prog"><svg viewBox="0 0 200 110" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="off" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="off" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/><path class="lit" pathLength="100" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="lit" pathLength="100" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/></svg><p id="pt"></p></div>
 <form id="form" novalidate>
 <fieldset><legend>Where</legend><div class="two" id="areas"></div></fieldset>
 <fieldset><legend>Day</legend><div class="cal" id="cal"></div></fieldset>
@@ -98,24 +156,21 @@ body[data-v=owner] #dock,body[data-v=client] #dock{display:flex}
 <div id="status" hidden aria-live="polite"><div class="lamp"><img src="lips0.avif" alt=""><img class="on" src="lips1.avif" alt=""></div><h3 id="st"></h3><p id="sp"></p><div class="row" id="sr"></div></div>
 </div></section>
 
-<section id="tanya" class="split"><div class="ph"><img src="tanya.avif" alt="Tanya, with dark curls and clear-framed glasses, on a patio with string lights" loading="lazy"></div>
+<section id="tanya" class="split"><div class="ph light"><img src="tanya.avif" alt="Tanya, with dark curls and clear-framed glasses, on a patio with string lights" loading="lazy"></div>
 <div class="pad"><blockquote>“My goal is to enhance your natural features—not change who you are.”</blockquote><p>Tanya founded Lips by Tanya in Gurnee. She works by appointment only, with comfort and time to unwind built in.</p></div></section>
 
-<section id="how" class="split"><div class="pad"><h2>When the lips light up, it’s yours</h2><ol>
-<li><h3>You ask for a time</h3><p>You only see times that fit around her other appointments. Yours is held as soon as you ask.</p></li>
+<section id="how"><div id="howtop"><div class="ph light"><img src="client-smiling.avif" alt="A client smiling and looking up" loading="lazy"></div><div class="pad"><h2>When the lips light up, it’s yours</h2></div></div>
+<div id="story"><div id="stage" data-s="3" aria-hidden="true"><div class="lamp"><img src="lips0.avif" alt=""><img class="on" src="lips1.avif" alt=""></div><span class="mono tag">Example</span><div class="m a">Tuesday, 1:00 PM, Gurnee?</div><div class="m me b">YES</div></div>
+<ol id="steps"><li><h3>You ask for a time</h3><p>You only see times that fit around her other appointments. Yours is held as soon as you ask.</p></li>
 <li><h3>Tanya reads it herself</h3><p>She says yes by text, or offers another time.</p></li>
-<li><h3>You get a text</h3><p>The sign on your request lights up, and you are booked.</p></li></ol></div>
-<div class="ph"><img src="client-smiling.avif" alt="A client smiling and looking up" loading="lazy"></div></section>
+<li><h3>The lips light up</h3><p>You get a text, and you are booked.</p></li></ol></div></section>
 
-<section id="where" class="split"><div class="ph"><img src="client-chair.avif" alt="A client smiling as she lies back in the chair" loading="lazy"></div>
-<div class="pad"><h2>Gurnee and Waukegan</h2><p>Choose the town that is closer to you. Tanya texts the address once you are confirmed.</p><a class="btn" href="#book">See open days</a></div></section>
+<section id="where"><div class="ph light"><img src="client-chair.avif" alt="A client smiling as she lies back in the chair" loading="lazy"></div>
+<div class="pad"><h2>Which is closer?</h2><p>Tanya texts the address once you are confirmed.</p></div><div id="towns"><button class="town" style="--c:var(--sky)" data-a="Gurnee"><span><b>Gurnee</b></span><i aria-hidden="true">→</i></button><button class="town" style="--c:var(--lilac)" data-a="Waukegan"><span><b>Waukegan</b></span><i aria-hidden="true">→</i></button></div></section>
 
-<section id="faq" class="split"><div class="pad"><h2>Before you book</h2><dl>
-<div><dt>Is my time confirmed right away?</dt><dd>No. It is held for you, and it is confirmed when Tanya says yes. If she doesn’t answer within a day, the hold ends and we text you.</dd></div>
-<div><dt>What happens at the consultation?</dt><dd>You talk with Tanya about what you want and ask her anything. Nothing is done to your lips that day.</dd></div>
-<div><dt>What if I need to cancel?</dt><dd>Reply CANCEL to any text about your appointment.</dd></div></dl></div>
-<figure class="ph"><img src="lips-art.avif" alt="Illustration of glossy rose-colored lips, close up" loading="lazy"><figcaption class="mono">Illustration, not a client</figcaption></figure></section></main>
-<footer><svg viewBox="0 0 200 110" fill="none" stroke="#FF9C82" stroke-width="7" stroke-linejoin="round" aria-hidden="true"><path d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/></svg>
+<section id="faq" class="split"><div class="pad"><h2>Before you book</h2><div id="qas"><div class="qa"><h3><button aria-expanded="true" aria-controls="q0">Is my time confirmed right away?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button></h3><div class="an open" id="q0"><p>No. It is held for you, and it is confirmed when Tanya says yes. If she doesn’t answer within a day, the hold ends and we text you.</p></div></div><div class="qa"><h3><button aria-expanded="false" aria-controls="q1">What happens at the consultation?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button></h3><div class="an" id="q1"><p>You talk with Tanya about what you want and ask her anything. Nothing is done to your lips that day.</p></div></div><div class="qa"><h3><button aria-expanded="false" aria-controls="q2">What if I need to cancel?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button></h3><div class="an" id="q2"><p>Reply CANCEL to any text about your appointment.</p></div></div></div></div>
+<figure class="ph"><img src="lips-art.avif" alt="Illustration of glossy rose-colored lips, close up" loading="lazy"><canvas id="gloss" aria-hidden="true"></canvas><figcaption class="mono">Illustration, not a client</figcaption></figure></section></main>
+<footer><svg viewBox="0 0 200 110" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="off" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="off" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/><path class="lit" pathLength="100" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="lit" pathLength="100" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/></svg>
 <a class="btn" href="https://www.instagram.com/lipsbytanya" target="_blank" rel="noopener">@lipsbytanya on Instagram</a><p>Lips by Tanya. Gurnee and Waukegan, Illinois.<br>Jesus is King.</p></footer></div>
 
 <section id="dock" aria-label="Simulated phone"><header><h3 id="dh"></h3><button id="reset">Start over</button><p id="dp"></p></header><div id="log" role="log" aria-live="polite" tabindex="0"></div><div id="chips"></div><form id="say"><input id="txt" aria-label="Text message" placeholder="Text message" autocomplete="off"><button class="btn">Send</button></form></section>
@@ -126,10 +181,10 @@ body[data-v=owner] #dock,body[data-v=client] #dock{display:flex}
 const CFG={services:[{id:'consult',name:'Consultation',mins:30}],areas:['Gurnee','Waukegan'],
 hours:{2:[600,1080],3:[600,1080],4:[600,1080],5:[600,1080],6:[600,960]},buffer:15,travel:30,step:30,notice:180,hold:1440};
 const $=i=>document.getElementById(i),now=()=>Engine.fromDate(new Date());
-let E,area,day,time,mine,logs,seen,phone='owner';
+let E,area,day,time,mine,logs,seen,phone='owner',was={},shown={owner:0,client:0};
 const btn=(txt,cls,on,pressed)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;b.onclick=on;if(pressed!=null)b.setAttribute('aria-pressed',pressed);return b};
 function start(){
-  E=Engine.create(CFG);area='Gurnee';time=mine=null;logs={owner:[],client:[]};seen={owner:0,client:0};
+  E=Engine.create(CFG);area='Gurnee';time=mine=null;logs={owner:[],client:[]};seen={owner:0,client:0};shown={owner:0,client:0};was={};
   const t=Engine.dayOf(now());let k=0;
   /* Sample book, so the cross-check has something to check against. */
   for(let i=1;i<12&&k<4;i++){const n=t+i,s=[[660,'Dana','Gurnee'],[840,'Renee','Waukegan'],[720,'Ari','Waukegan'],[900,'Jo','Gurnee']][k];if(CFG.hours[Engine.parts(n).w]){E.S.appts.push({id:E.S.next++,service:'consult',mins:30,start:n*1440+s[0],end:n*1440+s[0]+30,area:s[2],name:s[1]+' (sample)',phone:'',status:'confirmed',at:0});if(k!==0)k++;else k=1;if(k===2){E.S.appts.push({id:E.S.next++,service:'consult',mins:30,start:n*1440+960,end:n*1440+990,area:'Gurnee',name:'Lee (sample)',phone:'',status:'confirmed',at:0})}}}
@@ -150,12 +205,20 @@ function draw(){
   $('times').replaceChildren(...sl.map(s=>btn(Engine.fmtT(s),'pick',()=>{time=s;draw()},s===time)));
   $('tn').textContent=sl.length?'':'Nothing open that day in '+area+'. Try another day.';
   $('who').hidden=!time;if(time)$('send').textContent='Ask for '+Engine.fmtT(time);
-  status();phones()
+  /* Only what just changed moves. */
+  if(was.area!=null){if(was.area!==area)mark('areas');if(was.day!==day)mark('cal');if(time&&was.time!==time)mark('times')}
+  const key=area+day+sl.length;$('times').classList.toggle('deal',was.key!=null&&was.key!==key);[...$('times').children].forEach((b,i)=>b.style.setProperty('--i',i));
+  if(time&&was.time!==time)$('send').innerHTML='<span>Ask for&nbsp;<span class="clip"><span class="flip">'+Engine.fmtT(time)+'</span></span></span>';
+  was={area,day,time,key};prog();status();phones()
 }
+const mark=id=>{const b=$(id).querySelector('[aria-pressed=true]');if(b)b.classList.add('new')};
+function prog(){const d=$('phone').value.replace(/\D/g,'').length>=10&&$('name').value.trim()&&$('ok').checked,n=!day?25:!time?50:!d?75:100;
+  $('prog').style.setProperty('--p',n);$('prog').hidden=!!mine;$('pt').textContent=area+(day?', '+Engine.fmtD(day):'')+(time?', '+Engine.fmtT(time):'')+(n===100?'. Ready to send.':n===75?'':'. Pick a time.')}
+['name','phone','ok'].forEach(i=>$(i).addEventListener('input',prog));
 function status(){
-  const a=mine&&E.by(mine);$('form').hidden=!!a;$('status').hidden=!a;if(!a)return;
-  const w=Engine.fmt(a.start)+' in '+a.area,again=()=>btn('Pick another time','btn',()=>{mine=null;time=null;logs.client=[];seen.client=0;draw();$('book').scrollIntoView()}),r=[];
-  $('status').classList.toggle('lit',a.status==='confirmed');
+  const a=mine&&E.by(mine);$('form').hidden=!!a;$('status').hidden=!a;if(!a){$('book').classList.remove('won');$('status').classList.remove('lit');return}
+  const w=Engine.fmt(a.start)+' in '+a.area,again=()=>btn('Pick another time','btn',()=>{mine=null;time=null;logs.client=[];seen.client=shown.client=0;draw();$('book').scrollIntoView()}),r=[];
+  const won=a.status==='confirmed',seeing=wide.matches||document.body.dataset.v==='site';$('status').classList.toggle('lit',won&&seeing);$('book').classList.toggle('won',won&&seeing);if(won&&seeing&&!a.rang){a.rang=1;navigator.vibrate?.([20,60,30])}
   let h,p;
   if(a.status==='pending'){h='Held for you';p=w+'. The lips light up when Tanya says yes.';const b=btn('Demo: open Tanya’s phone','btn',()=>view('owner'));b.style='--c:var(--mint);--h:var(--sky)';r.push(b)}
   else if(a.status==='offered'){h='Tanya offered another time';p=w+' instead of '+Engine.fmt(a.was)+'.';const y=btn('Take '+Engine.fmtT(a.start),'btn',()=>{logs.client.push({b:'YES',me:1});E.client(mine,'yes',now());draw()}),z=btn('Pass','btn',()=>{logs.client.push({b:'NO',me:1});E.client(mine,'no',now());draw()});y.style='--c:var(--mint);--h:var(--sky)';z.style='--c:var(--lilac);--h:var(--coral)';r.push(y,z)}
@@ -166,10 +229,11 @@ function status(){
 const wide=matchMedia('(min-width:1080px)');
 function phones(){
   const v=document.body.dataset.v,open=wide.matches||v!=='site';if(open)seen[phone]=logs[phone].length;
-  for(const k of ['owner','client']){const c=logs[k].slice(seen[k]).filter(m=>!m.me).length;$('n-'+k).textContent=c||''}
+  for(const k of ['owner','client']){const c=logs[k].slice(seen[k]).filter(m=>!m.me).length;const g=$('n-'+k),t=String(c||'');if(g.textContent!==t){g.textContent=t;g.classList.remove('ping');void g.offsetWidth;g.classList.add('ping')}}
   document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(wide.matches?phone:v)));
   $('dh').textContent=phone==='owner'?'Tanya’s phone':'The client’s phone';$('dp').textContent=phone==='owner'?'Texts are simulated. She runs her book from here.':'Texts are simulated. This is what the client sees.';
   const l=logs[phone].map(m=>{const d=document.createElement('div');d.className='m'+(m.me?' me':'');d.textContent=m.b;return d});
+  if(open){l.slice(shown[phone]).forEach((d,i)=>{d.classList.add('fresh');d.style.setProperty('--i',i)});shown[phone]=l.length}
   if(!l.length){const d=document.createElement('p');d.className='empty';d.textContent=phone==='owner'?'No requests yet. Ask for a time on the site, or try WEEK below.':'Texts arrive here after you ask for a time.';l.push(d)}
   $('log').replaceChildren(...l);$('log').scrollTop=1e6;
   const a=mine&&E.by(mine),p=E.S.appts.some(x=>x.status==='pending');
@@ -177,17 +241,21 @@ function phones(){
   $('chips').replaceChildren(...c.map(x=>btn(x,'',()=>text(x))));$('txt').disabled=phone==='client'&&!a;
 }
 function text(s){if(!s.trim())return;logs[phone].push({b:s,me:1});phone==='owner'?E.owner(s,now()):E.client(mine,s,now());draw()}
-function view(v){document.body.dataset.v=v;if(v!=='site')phone=v;phones();if(v==='site'&&mine)$('status').scrollIntoView({block:'center'})}
+function view(v){document.body.dataset.v=v;if(v!=='site')phone=v;phones();if(v==='site'&&mine){$('status').scrollIntoView({block:'center',behavior:'instant'});status()}}
 document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>view(b.dataset.v));
 $('say').onsubmit=e=>{e.preventDefault();const s=$('txt').value;$('txt').value='';text(s)};
 $('reset').onclick=()=>{start();view(wide.matches?'owner':'site');$('book').scrollIntoView()};
-$('fill').onclick=()=>{$('name').value='Mia Sample';$('phone').value='(847) 555-0100';$('ok').checked=true;errs()};
+$('fill').onclick=()=>{$('name').value='Mia Sample';$('phone').value='(847) 555-0100';$('ok').checked=true;errs();prog()};
 $('form').onsubmit=e=>{e.preventDefault();const o={},d=$('phone').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
   if(!$('name').value.trim())o.name='Enter your name.';if(d.length!==10)o.phone='Enter a 10-digit mobile number.';if(!$('ok').checked)o.ok='Tanya confirms by text, so this box is needed.';
   errs(o);if(Object.keys(o).length)return $(Object.keys(o)[0]).focus();
   const r=E.request({service:'consult',start:time,area,name:$('name').value,phone:'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6),note:$('note').value},now());
   if(!r.ok){time=null;draw();$('tn').textContent='That time was just taken. Pick another.';return}
-  mine=r.appt.id;logs.client=[];seen.client=0;draw();$('status').scrollIntoView({block:'center'})};
-wide.onchange=phones;setInterval(()=>{const n=E.S.appts.map(a=>a.status).join();E.expire(now());if(n!==E.S.appts.map(a=>a.status).join())draw()},30000);
+  mine=r.appt.id;logs.client=[];seen.client=shown.client=0;draw();$('status').scrollIntoView({block:'center'})};
+wide.onchange=()=>{status();phones()};
+document.querySelectorAll('.town').forEach(b=>b.onclick=()=>{if(mine){$('book').scrollIntoView();return}area=b.dataset.a;if(time&&!E.slots(day,'consult',area,now()).includes(time))time=null;draw();$('cal').closest('fieldset').scrollIntoView()});
+document.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$(b.getAttribute('aria-controls')).classList.toggle('open',o)});
+setInterval(()=>{const n=E.S.appts.map(a=>a.status).join();E.expire(now());if(n!==E.S.appts.map(a=>a.status).join())draw()},30000);
 start();
-</script></body></html>
+</script>
+<script src="motion.js"></script><script src="light.js"></script></body></html>
