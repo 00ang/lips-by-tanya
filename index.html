@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lips by Tanya</title><meta name="description" content="Lip consultations in Gurnee and Waukegan, Illinois, by appointment."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#241411">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -45 200 200'%3E%3Crect y='-45' width='200' height='200' fill='%23241411'/%3E%3Cg fill='none' stroke='%23FF9C82' stroke-width='13' stroke-linejoin='round'%3E%3Cpath d='M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z'/%3E%3Cpath d='M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Libre Franklin';font-weight:600;font-display:swap;src:url(libre-franklin-600.woff2)}
+@font-face{font-family:'Libre Franklin';font-weight:700;font-display:swap;src:url(libre-franklin-700.woff2)}
+@font-face{font-family:'Libre Franklin';font-weight:800;font-display:swap;src:url(libre-franklin-800.woff2)}
+@font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(ibm-plex-mono-600.woff2)}
+
+:root{--wall:#241411;--wall2:#32201B;--wall3:#44302A;--text:#FFF1EB;--text2:#E3C9BF;--ink:#1F0F0C;
+--pink:#FF7DB6;--coral:#FF9C82;--lilac:#DFB3FB;--sky:#B2D7F6;--mint:#ADDDDC;--ease:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{background:var(--wall);color:var(--text);font:600 17px/1.5 'Libre Franklin',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}h1{font-size:46px}h2{font-size:36px}h3{font-size:18px;letter-spacing:-.005em;line-height:1.3}
+p{max-width:36em;text-wrap:pretty}img{display:block;width:100%}a{color:inherit}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;touch-action:manipulation}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:4px;background:var(--c,var(--pink));color:var(--ink);font-weight:800;text-decoration:none;transition:background-color .24s var(--ease)}
+.btn:hover{background:var(--h,var(--coral))}.btn:active{background:var(--text)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.mono{font:600 12px/1.45 'IBM Plex Mono',monospace;letter-spacing:.04em}
+#shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.pad{padding:64px 20px}
+#hero{position:relative;background:#26150f;overflow:hidden}
+#hero .copy{position:absolute;left:0;right:0;bottom:0;padding:0 20px 32px}
+#hero p{margin:12px 0 20px;color:var(--text)}#hero .btn{width:100%}
+#hero picture img{height:clamp(620px,calc(100svh - 76px),760px);object-fit:cover;object-position:50% 0}
+/* booking */
+#book{background:var(--wall2)}#book>p,#book .lead{color:var(--text2);margin-top:12px}
+fieldset{border:0;padding:0;margin-top:32px;min-width:0}legend{font-weight:800;padding:0;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.pick{min-height:52px;background:var(--wall3);font-weight:700;padding:4px;transition:background-color .12s var(--ease)}
+.pick:hover{background:#5A423A}.pick[aria-pressed=true]{background:var(--text);color:var(--ink)}
+.cal .wd{text-align:center;color:var(--text2);padding-bottom:6px}
+.cal .pick{min-height:54px;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums}.cal small{display:block;font-size:11px;font-weight:700}
+.pick:disabled{background:none;color:#AD9088;cursor:default;text-decoration:line-through;text-decoration-thickness:1px}
+.times .pick{font-variant-numeric:tabular-nums;font-size:16px}
+.note{color:var(--text2);font-size:15px;margin-top:12px}
+label.f{display:block;font-weight:700;margin-top:16px}label.f input{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border:1px solid #A8877D;border-radius:4px;background:var(--wall);font-size:17px}
+input::placeholder{color:#B79A91;opacity:1}
+.err{color:#FFB3A3;font-size:15px;margin-top:6px}.err:empty{display:none}
+label.ck{display:grid;grid-template-columns:26px 1fr;gap:12px;margin-top:20px;font-size:14px;line-height:1.45;color:var(--text2);cursor:pointer}label.ck input{width:26px;height:26px;margin:0;accent-color:var(--coral)}
+.fill{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:12px 0;color:var(--mint)}
+#send{width:100%;margin-top:20px;--c:var(--coral);--h:var(--pink)}
+/* lamp */
+.lamp{position:relative;overflow:hidden;background:#26150f}.lamp img{aspect-ratio:800/440;object-fit:cover}.lamp .on{position:absolute;inset:0;opacity:0;transition:opacity .48s var(--ease)}.lit .lamp .on{opacity:1}
+#status{margin-top:28px}#status h3{font-size:28px;line-height:1.1;margin:20px 0 8px;letter-spacing:-.02em}#status p{color:var(--text2)}#status .row{display:grid;gap:8px;margin-top:20px}
+/* rest */
+.split{display:block}.ph{overflow:hidden}
+#tanya .ph img{aspect-ratio:4/5;object-fit:cover}
+blockquote{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}#tanya p{color:var(--text2);margin-top:20px}
+#how{background:var(--wall)}#how{display:flex;flex-direction:column-reverse}#how .ph img{aspect-ratio:4/5.6;object-fit:cover;object-position:50% 14%}
+ol{list-style:none;padding:0;margin-top:28px}ol li{padding:18px 0;border-top:1.5px solid #7D5E54}ol p,dd{color:var(--text2);margin-top:4px}
+#where .ph img{aspect-ratio:718/690;object-fit:cover}#where{background:var(--wall2)}#where p{color:var(--text2);margin:12px 0 20px}#where .btn{--c:var(--sky);--h:var(--mint)}
+dl{margin-top:28px}dl div{padding:18px 0;border-top:1.5px solid #7D5E54}dt{font-weight:800}dd{margin-left:0}
+#faq .ph{display:none}
+footer{padding:40px 20px 48px;background:#1B0E0B;display:grid;gap:20px;justify-items:start}footer svg{width:72px}footer .btn{--c:var(--lilac);--h:var(--sky)}footer p{color:var(--text2);font-size:15px}
+/* phones */
+#dock{display:none;position:fixed;inset:0 0 calc(64px + env(safe-area-inset-bottom)) 0;background:#160B09;z-index:5;flex-direction:column}
+body[data-v=owner] #dock,body[data-v=client] #dock{display:flex}
+#dock header{padding:14px 20px 12px;background:var(--wall3);display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px}#dock header p{font-size:14px;color:var(--text2);line-height:1.4}
+#log{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.m{max-width:84%;padding:10px 14px;border-radius:4px;background:var(--wall3);white-space:pre-line;font-size:16px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}.m.me{align-self:flex-end;background:var(--text);color:var(--ink)}
+#log .empty{color:var(--text2);margin:auto;text-align:center;max-width:16em}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}#chips button{min-height:44px;padding:0 14px;border-radius:4px;color:var(--ink);font-weight:800;font-size:15px}
+#chips button:nth-child(6n+1){background:var(--mint)}#chips button:nth-child(6n+2){background:var(--coral)}#chips button:nth-child(6n+3){background:var(--sky)}#chips button:nth-child(6n+4){background:var(--pink)}#chips button:nth-child(6n+5){background:var(--lilac)}#chips button:nth-child(6n){background:#F2C4B4}
+#chips button:hover{background:var(--text)}
+#say{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 16px 14px}#say input{height:48px;border:1px solid #A8877D;border-radius:4px;background:var(--wall);padding:0 14px;min-width:0;font-size:16px}#say .btn{min-height:48px;padding:0 18px;--c:var(--coral);--h:var(--pink)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#160B09;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px;align-items:center}
+#bar .mono{padding:0 8px 0 6px;color:var(--text2)}#bar button{min-height:48px;font-size:14px;font-weight:800;border-radius:4px;color:var(--text2);padding:0 2px}#bar button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+.n{display:inline-block;min-width:20px;padding:0 5px;margin-left:5px;border-radius:4px;background:var(--pink);color:var(--ink);font-size:12px;line-height:20px}.n:empty{display:none}
+#reset{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;color:var(--mint)}
+@media(max-width:359px){h1{font-size:40px}#bar .mono{display:none}#bar{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:520px) and (max-width:759px){#hero picture img{height:max(760px,118vw)}}
+@media(min-width:760px){#how{display:grid!important}.pad{padding:88px 48px}h1{font-size:64px}h2{font-size:44px}
+#hero picture img{height:640px;object-position:100% 0}#hero .copy{padding:0 48px 56px;right:50%}#hero .btn{width:auto}
+.split{display:grid;grid-template-columns:1fr 1fr}.split>.pad{align-self:center}.split .ph{position:relative;min-height:620px}.split .ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto!important;object-fit:cover}#faq .ph img{object-position:50% 90%}footer{padding:48px}
+#book .in{max-width:560px}#faq .ph{display:block}}
+@media(min-width:1080px){#shell{margin-right:400px;padding-bottom:0}#dock{display:flex!important;left:auto;width:400px;bottom:64px}#bar{left:auto;width:400px;grid-template-columns:auto 1fr 1fr}#bar [data-v=site]{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body data-v="site">
+<div id="shell"><main>
+<section id="hero"><picture><source media="(min-width:760px)" srcset="hero-w.avif"><img src="hero.avif" alt="Pink neon sign on a dark brown wall: Lips By Tanya, with a pair of lips below it"></picture>
+<div class="copy"><h1>Enhanced, not changed.</h1><p>Lip consultations in Gurnee and Waukegan, by appointment.</p><a class="btn" href="#book">Pick a time</a></div></section>
+
+<section id="book" class="pad"><div class="in"><h2>Book a consultation</h2><p class="lead">30 minutes with Tanya. A conversation, not a treatment.</p>
+<form id="form" novalidate>
+<fieldset><legend>Where</legend><div class="two" id="areas"></div></fieldset>
+<fieldset><legend>Day</legend><div class="cal" id="cal"></div></fieldset>
+<fieldset id="tf"><legend id="tl">Time</legend><div class="times" id="times"></div><p class="note" id="tn"></p></fieldset>
+<fieldset id="who" hidden><legend>You</legend>
+<button type="button" class="fill" id="fill">Demo: fill in a sample client</button>
+<label class="f">Name<input id="name" autocomplete="name" maxlength="60"></label><p class="err" id="e-name" role="alert"></p>
+<label class="f">Mobile number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(847) 555-0100"></label><p class="err" id="e-phone" role="alert"></p>
+<label class="f">Anything Tanya should know? (optional)<input id="note" maxlength="140"></label>
+<label class="ck"><input type="checkbox" id="ok"><span>Text me about this appointment. Message and data rates may apply. Reply STOP to opt out or HELP for help.</span></label><p class="err" id="e-ok" role="alert"></p>
+<button class="btn" id="send">Ask for this time</button><p class="err" id="e-send" role="alert"></p></fieldset></form>
+<div id="status" hidden aria-live="polite"><div class="lamp"><img src="lips0.avif" alt=""><img class="on" src="lips1.avif" alt=""></div><h3 id="st"></h3><p id="sp"></p><div class="row" id="sr"></div></div>
+</div></section>
+
+<section id="tanya" class="split"><div class="ph"><img src="tanya.avif" alt="Tanya, with dark curls and clear-framed glasses, on a patio with string lights" loading="lazy"></div>
+<div class="pad"><blockquote>“My goal is to enhance your natural features—not change who you are.”</blockquote><p>Tanya founded Lips by Tanya in Gurnee. She works by appointment only, with comfort and time to unwind built in.</p></div></section>
+
+<section id="how" class="split"><div class="pad"><h2>When the lips light up, it’s yours</h2><ol>
+<li><h3>You ask for a time</h3><p>You only see times that fit around her other appointments. Yours is held as soon as you ask.</p></li>
+<li><h3>Tanya reads it herself</h3><p>She says yes by text, or offers another time.</p></li>
+<li><h3>You get a text</h3><p>The sign on your request lights up, and you are booked.</p></li></ol></div>
+<div class="ph"><img src="leopard.avif" alt="Tanya in a leopard print top, looking into the camera" loading="lazy"></div></section>
+
+<section id="where" class="split"><div class="ph"><img src="dusk.avif" alt="Tanya from behind in a polka dot outfit, facing a pink sunset over a quiet street" loading="lazy"></div>
+<div class="pad"><h2>Gurnee and Waukegan</h2><p>Choose the town that is closer to you. Tanya texts the address once you are confirmed.</p><a class="btn" href="#book">See open days</a></div></section>
+
+<section id="faq" class="split"><div class="pad"><h2>Before you book</h2><dl>
+<div><dt>Is my time confirmed right away?</dt><dd>No. It is held for you, and it is confirmed when Tanya says yes. If she doesn’t answer within a day, the hold ends and we text you.</dd></div>
+<div><dt>What happens at the consultation?</dt><dd>You talk with Tanya about what you want and ask her anything. Nothing is done to your lips that day.</dd></div>
+<div><dt>What if I need to cancel?</dt><dd>Reply CANCEL to any text about your appointment.</dd></div></dl></div>
+<div class="ph"><img src="pampas.avif" alt="" loading="lazy"></div></section></main>
+<footer><svg viewBox="0 0 200 110" fill="none" stroke="#FF9C82" stroke-width="7" stroke-linejoin="round" aria-hidden="true"><path d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/></svg>
+<a class="btn" href="https://www.instagram.com/lipsbytanya" target="_blank" rel="noopener">@lipsbytanya on Instagram</a><p>Lips by Tanya. Gurnee and Waukegan, Illinois.<br>Jesus is King.</p></footer></div>
+
+<section id="dock" aria-label="Simulated phone"><header><h3 id="dh"></h3><button id="reset">Start over</button><p id="dp"></p></header><div id="log" role="log" aria-live="polite" tabindex="0"></div><div id="chips"></div><form id="say"><input id="txt" aria-label="Text message" placeholder="Text message" autocomplete="off"><button class="btn">Send</button></form></section>
+<nav id="bar" aria-label="Demo views"><span class="mono">DEMO</span><button data-v="site">Site</button><button data-v="owner">Tanya<span class="n" id="n-owner"></span></button><button data-v="client">Client<span class="n" id="n-client"></span></button></nav>
+<script src="engine.js"></script>
+<script>
+/* SAMPLE settings: hours, drive time and buffer are placeholders until Tanya sets them. */
+const CFG={services:[{id:'consult',name:'Consultation',mins:30}],areas:['Gurnee','Waukegan'],
+hours:{2:[600,1080],3:[600,1080],4:[600,1080],5:[600,1080],6:[600,960]},buffer:15,travel:30,step:30,notice:180,hold:1440};
+const $=i=>document.getElementById(i),now=()=>Engine.fromDate(new Date());
+let E,area,day,time,mine,logs,seen,phone='owner';
+const btn=(txt,cls,on,pressed)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;b.onclick=on;if(pressed!=null)b.setAttribute('aria-pressed',pressed);return b};
+function start(){
+  E=Engine.create(CFG);area='Gurnee';time=mine=null;logs={owner:[],client:[]};seen={owner:0,client:0};
+  const t=Engine.dayOf(now());let k=0;
+  /* Sample book, so the cross-check has something to check against. */
+  for(let i=1;i<12&&k<4;i++){const n=t+i,s=[[660,'Dana','Gurnee'],[840,'Renee','Waukegan'],[720,'Ari','Waukegan'],[900,'Jo','Gurnee']][k];if(CFG.hours[Engine.parts(n).w]){E.S.appts.push({id:E.S.next++,service:'consult',mins:30,start:n*1440+s[0],end:n*1440+s[0]+30,area:s[2],name:s[1]+' (sample)',phone:'',status:'confirmed',at:0});if(k!==0)k++;else k=1;if(k===2){E.S.appts.push({id:E.S.next++,service:'consult',mins:30,start:n*1440+960,end:n*1440+990,area:'Gurnee',name:'Lee (sample)',phone:'',status:'confirmed',at:0})}}}
+  day=null;for(let i=0;i<21&&day===null;i++)if(E.slots(t+i,'consult',area,now()).length)day=t+i;
+  ['name','phone','note'].forEach(i=>$(i).value='');$('ok').checked=false;errs();draw()
+}
+const errs=(o={})=>['name','phone','ok','send'].forEach(i=>$('e-'+i).textContent=o[i]||'');
+function pump(){for(const m of E.S.out.splice(0)){if(m.to==='owner'||m.id===mine)logs[m.to].push({b:m.body})}}
+function draw(){
+  E.expire(now());pump();
+  const n=now(),t=Engine.dayOf(n);
+  $('areas').replaceChildren(...CFG.areas.map(a=>btn(a,'pick',()=>{area=a;if(time&&!E.slots(day,'consult',a,now()).includes(time))time=null;draw()},a===area)));
+  const cal=[];for(let i=0;i<7;i++){const s=document.createElement('span');s.className='wd mono';s.textContent=Engine.DN[Engine.parts(t+i).w];cal.push(s)}
+  for(let i=0;i<21;i++){const d=t+i,p=Engine.parts(d),b=btn(p.d,'pick',()=>{day=d;time=null;draw()},d===day);b.setAttribute('aria-label',Engine.fmtD(d));if(p.d===1||i===0){const s=document.createElement('small');s.textContent=Engine.MN[p.m];b.prepend(s)}b.disabled=!E.slots(d,'consult',area,n).length;cal.push(b)}
+  $('cal').replaceChildren(...cal);
+  const sl=day===null?[]:E.slots(day,'consult',area,n);if(time&&!sl.includes(time))time=null;
+  $('tl').textContent=day===null?'Time':'Time on '+Engine.fmtD(day);
+  $('times').replaceChildren(...sl.map(s=>btn(Engine.fmtT(s),'pick',()=>{time=s;draw()},s===time)));
+  $('tn').textContent=sl.length?'':'Nothing open that day in '+area+'. Try another day.';
+  $('who').hidden=!time;if(time)$('send').textContent='Ask for '+Engine.fmtT(time);
+  status();phones()
+}
+function status(){
+  const a=mine&&E.by(mine);$('form').hidden=!!a;$('status').hidden=!a;if(!a)return;
+  const w=Engine.fmt(a.start)+' in '+a.area,again=()=>btn('Pick another time','btn',()=>{mine=null;time=null;logs.client=[];seen.client=0;draw();$('book').scrollIntoView()}),r=[];
+  $('status').classList.toggle('lit',a.status==='confirmed');
+  let h,p;
+  if(a.status==='pending'){h='Held for you';p=w+'. The lips light up when Tanya says yes.';const b=btn('Demo: open Tanya’s phone','btn',()=>view('owner'));b.style='--c:var(--mint);--h:var(--sky)';r.push(b)}
+  else if(a.status==='offered'){h='Tanya offered another time';p=w+' instead of '+Engine.fmt(a.was)+'.';const y=btn('Take '+Engine.fmtT(a.start),'btn',()=>{logs.client.push({b:'YES',me:1});E.client(mine,'yes',now());draw()}),z=btn('Pass','btn',()=>{logs.client.push({b:'NO',me:1});E.client(mine,'no',now());draw()});y.style='--c:var(--mint);--h:var(--sky)';z.style='--c:var(--lilac);--h:var(--coral)';r.push(y,z)}
+  else if(a.status==='confirmed'){h='You’re booked';p=w+'. Tanya will text you the address.';const b=btn('Demo: book another','btn',again().onclick);b.style='--c:var(--lilac);--h:var(--sky)';r.push(b)}
+  else{h=a.status==='expired'?'The hold ended':'That time is not booked';p=Engine.fmt(a.start)+' did not work out. Other times are open.';r.push(again())}
+  $('st').textContent=h;$('sp').textContent=p;$('sr').replaceChildren(...r)
+}
+const wide=matchMedia('(min-width:1080px)');
+function phones(){
+  const v=document.body.dataset.v,open=wide.matches||v!=='site';if(open)seen[phone]=logs[phone].length;
+  for(const k of ['owner','client']){const c=logs[k].slice(seen[k]).filter(m=>!m.me).length;$('n-'+k).textContent=c||''}
+  document.querySelectorAll('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(wide.matches?phone:v)));
+  $('dh').textContent=phone==='owner'?'Tanya’s phone':'The client’s phone';$('dp').textContent=phone==='owner'?'Texts are simulated. She runs her book from here.':'Texts are simulated. This is what the client sees.';
+  const l=logs[phone].map(m=>{const d=document.createElement('div');d.className='m'+(m.me?' me':'');d.textContent=m.b;return d});
+  if(!l.length){const d=document.createElement('p');d.className='empty';d.textContent=phone==='owner'?'No requests yet. Ask for a time on the site, or try WEEK below.':'Texts arrive here after you ask for a time.';l.push(d)}
+  $('log').replaceChildren(...l);$('log').scrollTop=1e6;
+  const a=mine&&E.by(mine),p=E.S.appts.some(x=>x.status==='pending');
+  const c=phone==='owner'?[...(p?['YES','NO','3:30']:[]),'WEEK','OFF FRI','HELP']:!a?[]:a.status==='offered'?['YES','NO']:['pending','confirmed'].includes(a.status)?['CANCEL']:[];
+  $('chips').replaceChildren(...c.map(x=>btn(x,'',()=>text(x))));$('txt').disabled=phone==='client'&&!a;
+}
+function text(s){if(!s.trim())return;logs[phone].push({b:s,me:1});phone==='owner'?E.owner(s,now()):E.client(mine,s,now());draw()}
+function view(v){document.body.dataset.v=v;if(v!=='site')phone=v;phones();if(v==='site'&&mine)$('status').scrollIntoView({block:'center'})}
+document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+$('say').onsubmit=e=>{e.preventDefault();const s=$('txt').value;$('txt').value='';text(s)};
+$('reset').onclick=()=>{start();view(wide.matches?'owner':'site');$('book').scrollIntoView()};
+$('fill').onclick=()=>{$('name').value='Mia Sample';$('phone').value='(847) 555-0100';$('ok').checked=true;errs()};
+$('form').onsubmit=e=>{e.preventDefault();const o={},d=$('phone').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  if(!$('name').value.trim())o.name='Enter your name.';if(d.length!==10)o.phone='Enter a 10-digit mobile number.';if(!$('ok').checked)o.ok='Tanya confirms by text, so this box is needed.';
+  errs(o);if(Object.keys(o).length)return $(Object.keys(o)[0]).focus();
+  const r=E.request({service:'consult',start:time,area,name:$('name').value,phone:'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6),note:$('note').value},now());
+  if(!r.ok){time=null;draw();$('tn').textContent='That time was just taken. Pick another.';return}
+  mine=r.appt.id;logs.client=[];seen.client=0;draw();$('status').scrollIntoView({block:'center'})};
+wide.onchange=phones;setInterval(()=>{const n=E.S.appts.map(a=>a.status).join();E.expire(now());if(n!==E.S.appts.map(a=>a.status).join())draw()},30000);
+start();
+</script></body></html>
