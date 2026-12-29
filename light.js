@@ -4,8 +4,8 @@
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
 let cap=2;/* sharpness; drops if the phone cannot keep up */
-function scene(canvas,fs,srcs){
-  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return Promise.reject();
+function scene(canvas,fs,srcs,alpha=false){
+  const gl=canvas.getContext('webgl',{alpha,antialias:false,powerPreference:'low-power'});if(!gl)return Promise.reject();
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;'+fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0;gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);gl.useProgram(pr);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
@@ -59,19 +59,19 @@ const GLOSS=`uniform sampler2D t0;uniform vec2 res,tex,lp;uniform float k;
 float l0(vec2 q){return dot(texture2D(t0,q).rgb,vec3(.33,.5,.17));}
 float l(vec2 q){vec2 a=vec2(4.)/tex;return .2*(l0(q)+l0(q+a)+l0(q-a)+l0(q+vec2(a.x,-a.y))+l0(q+vec2(-a.x,a.y)));}
 void main(){float ra=res.x/res.y,ta=tex.x/tex.y;vec2 q=v;if(ra>ta){q.y=(v.y-.5)*ta/ra+.5;}else{q.x=(v.x-.5)*ra/ta+.5;}
- vec3 c=texture2D(t0,q).rgb;vec2 e=vec2(7.)/tex,g=vec2(l(q+vec2(e.x,0))-l(q-vec2(e.x,0)),l(q+vec2(0,e.y))-l(q-vec2(0,e.y)));
+ vec4 tx=texture2D(t0,q);vec3 c=tx.rgb;vec2 e=vec2(7.)/tex,g=vec2(l(q+vec2(e.x,0))-l(q-vec2(e.x,0)),l(q+vec2(0,e.y))-l(q-vec2(0,e.y)));
  vec2 d=(lp-v)*vec2(ra,1.);float r=length(d);
- float lip=smoothstep(.10,.24,c.r-c.g)*smoothstep(.02,.12,c.b-c.g*.62);
+ float lip=tx.a;
  vec3 N=normalize(vec3(-g*4.,1.)),L=normalize(vec3(d,.34)),H=normalize(L+vec3(0,0,1));
  float sp=pow(max(dot(N,H),0.),30.)*lip*exp(-r*r*3.2),fall=mix(1.,.52+.72*exp(-r*r*2.4),k);
- c=c*fall+vec3(1.,.90,.88)*sp*.42*k;gl_FragColor=vec4(c,1);}`;
+ c=c*fall+vec3(1.,.90,.88)*sp*.5*k;gl_FragColor=vec4(c*tx.a,tx.a);}`;
 const gc=document.getElementById('gloss');
 if(gc&&!still.matches){const go=new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
-  scene(gc,GLOSS,['lips-art.avif']).then(({gl,U,size,draw})=>{let x=.1,y=.3,tx=.1,ty=.3,touch=0,k=0;
+  scene(gc,GLOSS,['lips-cut.avif'],true).then(({gl,U,size,draw})=>{let x=.1,y=.3,tx=.1,ty=.3,touch=0,k=0;
     const place=()=>{size();gl.uniform2f(U('res'),gc.width,gc.height);gl.uniform2f(U('tex'),743,571)};
     const step=dt=>{if(!touch){const b=gc.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height)));tx=.02+.96*p;ty=.22+.5*p}
       x+=(tx-x)*.14;y+=(ty-y)*.14;k+=(1-k)*.06;gl.uniform2f(U('lp'),x,y);gl.uniform1f(U('k'),k);draw();return Math.abs(tx-x)+Math.abs(ty-y)>.0015||k<.99};
-    place();step(0);gc.classList.add('live');const wake=loop(gc,step);addEventListener('scroll',wake,{passive:true});new ResizeObserver(()=>{place();draw();wake()}).observe(gc);
+    place();step(0);gc.parentNode.classList.add('live');const wake=loop(gc,step);addEventListener('scroll',wake,{passive:true});new ResizeObserver(()=>{place();draw();wake()}).observe(gc);
     const at=(X,Y)=>{const b=gc.getBoundingClientRect();touch=1;tx=(X-b.left)/b.width;ty=(Y-b.top)/b.height;wake()},off=()=>{touch=0;wake()};
     gc.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')at(e.clientX,e.clientY)});gc.addEventListener('pointerleave',off);
     for(const n of['touchstart','touchmove'])gc.addEventListener(n,e=>at(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const n of['touchend','touchcancel'])gc.addEventListener(n,off,{passive:true});
