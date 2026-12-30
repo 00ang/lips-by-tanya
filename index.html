@@ -27,13 +27,6 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;backgroun
 /* booking */
 #book{background:var(--wall2)}#book>p,#book .lead{color:var(--text2);margin-top:12px}
 fieldset{border:0;padding:0;margin-top:32px;min-width:0}legend{font-weight:800;padding:0;margin-bottom:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.pick{min-height:52px;background:var(--wall3);font-weight:700;padding:4px;transition:background-color .12s var(--ease)}
-@media(hover:hover){.pick:hover:not([aria-pressed=true]):not(:disabled){background:#5A423A}}.pick[aria-pressed=true]{background:var(--text);color:var(--ink)}
-.cal .wd{text-align:center;color:var(--text2);padding-bottom:6px}
-.cal .pick{min-height:54px;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums}.cal small{display:block;font-size:11px;font-weight:700}
-.pick:disabled{background:none;color:#AD9088;cursor:default;text-decoration:line-through;text-decoration-thickness:1px}
-.times .pick{font-variant-numeric:tabular-nums;font-size:16px}
 .note{color:var(--text2);font-size:15px;margin-top:12px}
 label.f{display:block;font-weight:700;margin-top:16px}label.f input{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border:1px solid #A8877D;border-radius:4px;background:var(--wall);font-size:17px}
 input::placeholder{color:#B79A91;opacity:1}
@@ -63,7 +56,7 @@ footer{padding:40px 20px 48px;background:#1B0E0B;display:grid;gap:20px;justify-i
 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #preview{margin-top:20px;padding:14px 16px;background:var(--mint);color:var(--ink);font-size:16px;line-height:1.4}#preview[hidden]{display:none}
-.btn[aria-busy=true]{opacity:1;cursor:progress;--c:var(--text2)}.cal.wait .pick{color:var(--text2);text-decoration:none}
+.btn[aria-busy=true]{opacity:1;cursor:progress;--c:var(--text2)}
 /* ---- one idea: the light comes on ---- */
 h1,h2,blockquote{font-weight:850}h1{font-size:clamp(46px,14.7vw,66px);line-height:.96;letter-spacing:-.035em}h2{font-size:clamp(38px,11.6vw,52px);line-height:.98;letter-spacing:-.03em}blockquote{font-size:clamp(34px,10vw,46px);line-height:1.04;letter-spacing:-.03em}
 .pad{padding:80px 20px}
@@ -78,8 +71,7 @@ h1,h2,blockquote{font-weight:850}h1{font-size:clamp(46px,14.7vw,66px);line-heigh
 #prog svg{width:64px;overflow:visible}#prog .off{stroke:#7D5E54}#prog .lit{stroke:#FFB7A4;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0));transition:stroke-dashoffset .48s var(--ease)}
 #prog p{font-weight:800;font-size:16px;line-height:1.3}#prog fieldset,#form fieldset:first-of-type{margin-top:20px}
 #form fieldset{scroll-margin-top:84px}
-@keyframes catch{0%{background:var(--coral);transform:scale(.93)}}.js .pick.new{animation:catch .32s var(--ease)}.pick:active{transform:scale(.96)}
-@keyframes deal{from{opacity:0;transform:translateY(10px)}}.js .times.deal .pick{animation:deal .3s var(--ease) calc(var(--i)*18ms) backwards}
+@keyframes deal{from{opacity:0;transform:translateY(10px)}}
 .js #who:not([hidden]){animation:deal .42s var(--ease)}
 .js .flip{display:inline-block;animation:up .28s var(--ease)}.clip{display:inline-block;overflow:hidden;vertical-align:bottom}
 #book{transition:background-color .9s var(--ease)}#book.won{background:#4A1F16}#book.won #prog{background:#4A1F16}
@@ -138,6 +130,13 @@ footer{padding:72px 20px 56px;gap:28px;overflow:hidden}footer svg{width:min(100%
 @media(min-width:1000px){#book .in{max-width:1200px}#form{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto 1fr;column-gap:80px}#form fieldset{grid-column:1}#who{grid-column:2!important;grid-row:1/span 3;margin-top:20px!important}#status{max-width:640px}}
 @media(prefers-reduced-motion:reduce){.js .z{stroke-dashoffset:0}.js .glow{opacity:1}.js .hi{clip-path:none}.js #smile{-webkit-mask-size:100% 100%;mask-size:100% 100%}.js #smile img{transform:none}}
 @media(prefers-reduced-motion:reduce){.js *,.js *::before,.js *::after{animation:none!important;transition:none!important}.js .light img{-webkit-mask:none;mask:none;transform:none}.js .rise{opacity:1;transform:none}.js .town b{transform:none}.js footer .lit{stroke-dashoffset:0}.js blockquote span,.js #steps h3{color:var(--text)}}
+/* the request, written as a sentence: pull a word to change it */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ask{position:relative;overflow-x:clip;overflow-clip-margin:12px}
+#say{font-size:clamp(35px,10.6vw,52px);font-weight:850;line-height:1.3;letter-spacing:-.03em;transition:color .12s;max-width:none;text-wrap:wrap}#say[hidden]{display:none}#hint{margin-top:18px}#hint[hidden],#tn:empty{display:none}
+.cue-reel{position:relative;display:inline-block;vertical-align:baseline;height:1.12em;line-height:1.12;transition:width .24s var(--ease);perspective:9em;border-bottom:3px solid currentColor;color:var(--w);white-space:nowrap;max-width:100%}.cue-reel::before{content:"\200b"}
+.cue-drum{position:absolute;inset:0;transform-style:preserve-3d}.cue-drum b{position:absolute;left:0;top:0;font-weight:inherit;backface-visibility:hidden}
+.cue-reel select{position:absolute;inset:-.1em -.06em;width:calc(100% + .12em);height:calc(100% + .2em);opacity:0;cursor:ns-resize;touch-action:none;font-size:16px;appearance:none;-webkit-appearance:none}.cue-reel:focus-within{outline:3px solid var(--sky);outline-offset:4px}
+.cue-reel:nth-of-type(1){--w:var(--coral)}.cue-reel:nth-of-type(2){--w:var(--lilac)}.cue-reel:nth-of-type(3){--w:var(--mint)}.cue-reel.on{z-index:2}#say.cue-spinning,.cue-spinning .cue-reel:not(.on){color:#6B5148}
 </style></head><body>
 <div id="shell"><main>
 <section id="hero"><picture><source media="(min-width:760px)" srcset="hero-w.avif"><img src="hero.avif" alt="Pink neon sign on a dark brown wall: Lips By Tanya, with a pair of lips below it"></picture><canvas id="sign" aria-hidden="true"></canvas>
@@ -146,9 +145,7 @@ footer{padding:72px 20px 56px;gap:28px;overflow:hidden}footer svg{width:min(100%
 <section id="book" class="pad"><div class="in"><h2>Book a consultation</h2><p class="lead">30 minutes with Tanya. A conversation, not a treatment.</p><p id="preview" hidden>Preview. Online booking isn’t open yet, so nothing you enter here is sent or saved. To reach Tanya now, message <a href="https://www.instagram.com/lipsbytanya" target="_blank" rel="noopener">@lipsbytanya</a>.</p>
 <div id="prog"><svg viewBox="0 0 200 110" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="off" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="off" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/><path class="lit" pathLength="100" d="M10 50C40 38 62 8 82 8 92 8 96 17 100 19 104 17 108 8 118 8c20 0 42 30 72 42-25 35-60 52-90 52S35 85 10 50Z"/><path class="lit" pathLength="100" d="M10 50C45 50 70 43 84 45c8 1 12 6 16 6s8-5 16-6c14-2 39 5 74 5"/></svg><p id="pt"></p></div>
 <form id="form" novalidate>
-<fieldset><legend>Where</legend><div class="two" id="areas"></div></fieldset>
-<fieldset><legend>Day</legend><div class="cal" id="cal"></div></fieldset>
-<fieldset id="tf"><legend id="tl">Time</legend><div class="times" id="times"></div><p class="note" id="tn"></p></fieldset>
+<fieldset id="ask"><legend class="vh">Your appointment</legend><p id="say">I’d like to see Tanya in <select id="s-area" aria-label="Town"></select> on <select id="s-day" aria-label="Day"></select> at <select id="s-time" aria-label="Time"></select></p><p class="note" id="hint">Pull a colored word up or down, or tap it for the full list. Only open times are shown.</p><p class="note" id="tn"></p></fieldset>
 <fieldset id="who"><legend>You</legend>
 <p class="note" style="margin-top:0">Tanya confirms by text, so use a number you can text from.</p>
 <label class="f">Name<input id="name" autocomplete="name" maxlength="60"></label><p class="err" id="e-name" role="alert"></p>
@@ -179,5 +176,5 @@ footer{padding:72px 20px 56px;gap:28px;overflow:hidden}footer svg{width:min(100%
 <a class="btn" href="https://www.instagram.com/lipsbytanya" target="_blank" rel="noopener">@lipsbytanya on Instagram</a><p>Lips by Tanya. Gurnee and Waukegan, Illinois.<br>Jesus is King.</p><p><a href="privacy.html">Privacy and texts</a></p></footer></div>
 
 <script src="engine.js"></script>
-<script src="booking.js"></script>
+<script src="spin.js"></script><script src="booking.js"></script>
 <script src="motion.js"></script><script src="light.js"></script></body></html>

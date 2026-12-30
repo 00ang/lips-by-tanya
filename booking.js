@@ -7,7 +7,6 @@ const slots=(d,ar=area)=>mode==='live'?(open[ar]||{})[d]||[]:mode==='preview'?E.
 const keep=(k,v)=>{try{v===undefined?null:v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return localStorage.getItem(k)}catch{return null}};
 const errs=(o={})=>['name','phone','ok','send'].forEach(i=>{$('e-'+i).textContent=o[i]||'';if($(i).matches('input'))$(i).setAttribute('aria-invalid',!!o[i])});
 const digits=()=>$('phone').value.replace(/\D/g,'').replace(/^1(?=\d)/,'').slice(0,10),good=()=>/^[2-9]\d{2}[2-9]\d{6}$/.test(digits());
-const mark=id=>{const b=$(id).querySelector('[aria-pressed=true]');if(b)b.classList.add('new')};
 
 function first(){const t=Engine.dayOf(now());for(let i=0;i<21;i++)if(slots(t+i).length)return t+i;return null}
 async function load(){
@@ -17,25 +16,25 @@ async function load(){
   if(mode==='preview'&&!E) E=Engine.create(CFG);
   $('preview').hidden=mode!=='preview'; if(day===null||!slots(day).length) day=first(); draw();
 }
+/* the sentence: three menus, refilled from her open times. A refill keeps the choice when it still exists. */
+const fill=(id,list,val)=>{const s=$(id),k=JSON.stringify(list);if(s.dataset.k!==k){s.dataset.k=k;const o=list.map(([v,t])=>{const e=new Option(t,v);e.selected=v===val;return e});s.replaceChildren(...o)}else if(+s.value!==val&&s.value!==String(val)){s.value=String(val);s.dispatchEvent(new Event('cue:sync'))}s.disabled=list.length<2};
+const near=(sl,t)=>sl.length?t==null?sl[0]:sl.reduce((b,s)=>Math.abs(s%1440-t%1440)<Math.abs(b%1440-t%1440)?s:b):null;
 function draw(){
-  const t=Engine.dayOf(now());
-  $('areas').replaceChildren(...CFG.areas.map(x=>btn(x,'pick',()=>choose(x),x===area)));
-  const cal=[];for(let i=0;i<7;i++){const s=document.createElement('span');s.className='wd mono';s.textContent=Engine.DN[Engine.parts(t+i).w];cal.push(s)}
-  for(let i=0;i<21;i++){const d=t+i,p=Engine.parts(d),b=btn(p.d,'pick',()=>{day=d;time=null;draw()},d===day);b.setAttribute('aria-label',Engine.fmtD(d));if(p.d===1||i===0){const s=document.createElement('small');s.textContent=Engine.MN[p.m];b.prepend(s)}b.disabled=!slots(d).length;cal.push(b)}
-  $('cal').replaceChildren(...cal);$('cal').classList.toggle('wait',mode==='wait');
-  const sl=day===null?[]:slots(day);if(time&&!sl.includes(time))time=null;
-  $('tl').textContent=day===null?'Time':'Time on '+Engine.fmtD(day);
-  $('times').replaceChildren(...sl.map(s=>btn(Engine.fmtT(s),'pick',()=>{time=s;$('e-send').textContent='';draw()},s===time)));
-  $('tn').textContent=mode==='wait'?'Checking open times.':mode==='down'?'':sl.length?'':day===null?'Nothing is open in the next three weeks. Message @lipsbytanya on Instagram.':'Nothing open that day in '+area+'. Try another day.';
+  const t=Engine.dayOf(now()),days=[];for(let i=0;i<21;i++)if(slots(t+i).length)days.push(t+i);
+  const sl=day===null?[]:slots(day),ready=mode==='live'||mode==='preview';if(!sl.includes(time))time=near(sl,time);
+  $('say').hidden=ready&&!days.length||mode==='down';$('hint').hidden=!ready||!days.length;
+  fill('s-area',CFG.areas.map(x=>[x,x]),area);fill('s-day',days.length?days.map(d=>[d,Engine.fmtD(d)]):[['','a free day']],day??'');fill('s-time',sl.length?sl.map(s=>[s,Engine.fmtT(s)]):[['','a free time']],time??'');
+  $('tn').textContent=mode==='wait'?'Checking open times.':ready&&!days.length?'Nothing is open in '+area+' in the next three weeks. Message @lipsbytanya on Instagram.':'';
   if(mode==='down'){const b=btn('Try again','fill',()=>{mode='wait';draw();load()});$('tn').append('Open times did not load. ',b)}
-  if(was.area!=null){if(was.area!==area)mark('areas');if(was.day!==day)mark('cal');if(time&&was.time!==time)mark('times')}
-  const key=area+day+sl.length;$('times').classList.toggle('deal',was.key!=null&&was.key!==key);[...$('times').children].forEach((b,i)=>b.style.setProperty('--i',i));
-  if(!busy&&(was.time!==time||was.time===undefined))$('send').innerHTML=time?'<span>Ask for&nbsp;<span class="clip"><span class="flip">'+Engine.fmtT(time)+'</span></span></span>':'Ask for a time';
-  was={area,day,time,key};prog();status();
+  if(ready&&!days.length){const o=CFG.areas.find(x=>x!==area);if(o)$('tn').append(' ',btn('Try '+o,'fill',()=>choose(o)))}
+  const word=time?Engine.fmtD(day).split(' ')[0]+' '+Engine.fmtT(time):'';
+  if(!busy&&(was.word!==word||was.time===undefined))$('send').innerHTML=time?'<span>Ask for&nbsp;<span class="clip"><span class="flip">'+word+'</span></span></span>':'Ask for a time';
+  was={time,word};prog();status();
 }
-function choose(x){area=x;if(day===null||!slots(day).length){day=first();time=null}else if(time&&!slots(day).includes(time))time=null;draw()}
-function prog(){const ready=good()&&$('name').value.trim()&&$('ok').checked,n=!day?25:!time?50:!ready?75:100;
-  $('prog').style.setProperty('--p',n);$('prog').hidden=!!a;$('pt').textContent=area+(day?', '+Engine.fmtD(day):'')+(time?', '+Engine.fmtT(time):'')+(!day?'':n===100?'. Ready to send.':n===75?'. Add your number.':'. Pick a time.')}
+function choose(x){area=x;if(day===null||!slots(day).length){day=first()}draw()}
+$('s-area').onchange=e=>choose(e.target.value);$('s-day').onchange=e=>{day=+e.target.value;$('e-send').textContent='';draw()};$('s-time').onchange=e=>{time=+e.target.value;$('e-send').textContent='';draw()};
+function prog(){const left=[!$('name').value.trim()&&'your name',!good()&&'your number',!$('ok').checked&&'your OK to text you'].filter(Boolean),n=!time?15:100-25*left.length;
+  $('prog').style.setProperty('--p',n);$('prog').hidden=!!a;$('pt').textContent=!time?area:area+', '+Engine.fmtD(day)+', '+Engine.fmtT(time)+(left.length?'. Next: '+left[0]+'.':'. Ready to send.')}
 /* (847) 555-0100 as they type; leaves the cursor alone unless it is at the end. */
 $('phone').addEventListener('input',e=>{const f=$('phone');if(f.selectionStart===f.value.length&&!/delete/.test(e.inputType||'')){const d=digits();f.value=d.length>6?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):d.length>3?'('+d.slice(0,3)+') '+d.slice(3):d}});
 ['name','phone','ok'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='name'?$('name').value.trim():i==='ok'?$('ok').checked:good()){$('e-'+i).textContent='';$(i).setAttribute('aria-invalid','false')}prog()}));
@@ -63,10 +62,10 @@ async function check(){
 async function answer(w){try{await fetch('/api/status',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token,answer:w})})}catch{}check()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 
-const WHY={taken:'That time was just taken. Pick another.',already:'This number already has a request open. Reply to our text to change or cancel it.',stopped:'This number opted out of our texts. Text START to our number, then try again.',many:'Too many tries. Wait an hour, or message @lipsbytanya on Instagram.',phone:'Check the number. It needs to be a US mobile number.',name:'Enter your name.',consent:'Tanya confirms by text, so this box is needed.'};
+const WHY={taken:'That time was just taken. The nearest open one is shown above.',already:'This number already has a request open. Reply to our text to change or cancel it.',stopped:'This number opted out of our texts. Text START to our number, then try again.',many:'Too many tries. Wait an hour, or message @lipsbytanya on Instagram.',phone:'Check the number. It needs to be a US mobile number.',name:'Enter your name.',consent:'Tanya confirms by text, so this box is needed.'};
 $('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const o={};
   if(!$('name').value.trim())o.name=WHY.name;if(!good())o.phone='Enter a 10-digit US mobile number.';if(!$('ok').checked)o.ok=WHY.consent;if(!time)o.send='Pick a time first.';
-  errs(o);if(!time){$('tf').scrollIntoView();$('times').querySelector('button')?.focus({preventScroll:true});return}
+  errs(o);if(!time){$('ask').scrollIntoView();return}
   if(Object.keys(o).length)return $(Object.keys(o)[0]).focus();
   if(mode==='preview'){a={status:'pending',start:time,area};draw();$('status').scrollIntoView({block:'center'});return}
   if(mode!=='live')return errs({send:'Open times have not loaded yet. Try again in a moment.'});
@@ -74,10 +73,10 @@ $('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const o={};
   try{j=await(await fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({start:time,area,name:$('name').value,phone:digits(),note:$('note').value,consent:$('ok').checked,website:$('website').value})})).json()}catch{}
   busy=false;$('send').removeAttribute('aria-busy');was.time=undefined;
   if(j.ok&&j.token){token=j.token;keep('lbt',token);a={status:'pending',start:time,area};draw();$('status').scrollIntoView({block:'center'});timer=setTimeout(check,4000);return}
-  const at=j.why==='phone'?'phone':j.why==='name'?'name':j.why==='consent'?'ok':'send';if(j.why==='taken'){time=null;await load()}else draw();
+  const at=j.why==='phone'?'phone':j.why==='name'?'name':j.why==='consent'?'ok':'send';if(j.why==='taken')await load();else draw();
   errs({[at]:WHY[j.why]||'That did not go through. Check your connection and try again.'});
 };
-document.querySelectorAll('.town').forEach(b=>b.onclick=()=>{if(!a){choose(b.dataset.a);$('cal').closest('fieldset').scrollIntoView()}else $('book').scrollIntoView()});
+document.querySelectorAll('.town').forEach(b=>b.onclick=()=>{if(!a){choose(b.dataset.a);$('ask').scrollIntoView()}else $('book').scrollIntoView()});
 document.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$(b.getAttribute('aria-controls')).classList.toggle('open',o)});
-draw();load().then(()=>{token=mode==='live'?keep('lbt'):null;if(token)check()});
+draw();spinWords($('say'));load().then(()=>{token=mode==='live'?keep('lbt'):null;if(token)check()});
 })();
